@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.R.S SOUND | Magazin Car Audio</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;border-bottom:2px solid #e32636;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px}
+.logo span{color:#e32636}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover{color:#e32636}
+.hero{padding:80px 7%;background:linear-gradient(110deg,#090909,#351015)}
+.hero h1{font-size:clamp(35px,6vw,65px);max-width:750px;margin-bottom:20px}
+.hero h1 span{color:#e32636}
+.hero p{color:#ddd;font-size:17px;margin-bottom:25px}
+.btn{display:inline-block;background:#e32636;color:white;text-decoration:none;padding:14px 20px;border-radius:4px;font-weight:bold;border:0;cursor:pointer}
+.btn:hover{background:#b91d2b}
+.features{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;background:#191919;padding:22px}
+.features div{font-size:14px;color:#ddd}
+section{padding:48px 6%}
+.section-title{font-size:27px;margin-bottom:25px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.category{background:#1b1b1b;border:1px solid #333;border-radius:7px;padding:24px 12px;text-align:center;cursor:pointer;transition:.2s}
+.category:hover{border-color:#e32636;transform:translateY(-4px)}
+.emoji{font-size:35px;margin-bottom:12px}
+.category h3{font-size:16px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+input,select{background:#1b1b1b;color:white;border:1px solid #444;padding:13px;border-radius:5px;font-size:15px}
+input{flex:1;min-width:220px}
+select{min-width:180px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.product{background:#1b1b1b;border:1px solid #333;border-radius:8px;overflow:hidden}
+.product-image{height:145px;background:#292929;display:flex;align-items:center;justify-content:center;font-size:65px}
+.product-info{padding:17px}
+.product-info h3{font-size:17px;margin-bottom:9px}
+.product-info p{color:#aaa;font-size:13px;margin-bottom:13px}
+.price{color:#e32636;font-size:19px;font-weight:bold;margin-bottom:13px}
+.product button{width:100%}
+.cart{background:#191919;border:1px solid #444;border-radius:8px;padding:22px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #333;padding:12px 0}
+.cart-item button{background:#a51d29;color:white;border:0;padding:7px 10px;border-radius:4px;cursor:pointer}
+.cart-note{color:#aaa;font-size:13px;margin:15px 0}
+.cart-total{font-size:18px;font-weight:bold;color:#e32636;margin:18px 0}
+footer{background:#080808;border-top:2px solid #e32636;text-align:center;padding:35px 15px;color:#aaa}
+footer h2{color:white;margin-bottom:10px}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero{padding:60px 7%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo"><span>A.R.S</span> SOUND</div>
+<nav>
+<a href="#">ACASĂ</a>
+<a href="#categorii">CATEGORII</a>
+<a href="#produse">PRODUSE</a>
+<a href="#cos">COȘUL MEU</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>SIMTE SUNETUL.<br><span>TRĂIEȘTE PUTEREA.</span></h1>
+<p>Car Audio • SPL • Putere • Claritate</p>
+<a href="#produse" class="btn">DESCOPERĂ PRODUSELE</a>
+</div>
+
+<div class="features">
+<div>🔊 Echipamente Car Audio</div>
+<div>🚗 Sisteme SPL</div>
+<div>📦 Comenzi la cerere</div>
+<div>🎵 Sunet fără compromisuri</div>
+</div>
+
+<section id="categorii">
+<h2 class="section-title">CATEGORII CAR AUDIO</h2>
+<div class="category-grid">
+<div class="category" onclick="filterCategory('Subwoofere')"><div class="emoji">🔊</div><h3>Subwoofere</h3></div>
+<div class="category" onclick="filterCategory('Amplificatoare')"><div class="emoji">⚡</div><h3>Amplificatoare</h3></div>
+<div class="category" onclick="filterCategory('Difuzoare auto')"><div class="emoji">🎵</div><h3>Difuzoare auto</h3></div>
+<div class="category" onclick="filterCategory('Tweetere')"><div class="emoji">📢</div><h3>Tweetere</h3></div>
+<div class="category" onclick="filterCategory('Procesoare DSP')"><div class="emoji">🎚️</div><h3>Procesoare DSP</h3></div>
+<div class="category" onclick="filterCategory('Cabluri')"><div class="emoji">🔌</div><h3>Cabluri</h3></div>
+<div class="category" onclick="filterCategory('Baterii audio')"><div class="emoji">🔋</div><h3>Baterii audio</h3></div>
+<div class="category" onclick="filterCategory('Incinte audio')"><div class="emoji">📦</div><h3>Incinte audio</h3></div>
+<div class="category" onclick="filterCategory('Accesorii SPL')"><div class="emoji">💥</div><h3>Accesorii SPL</h3></div>
+<div class="category" onclick="filterCategory('Iluminat ambiental')"><div class="emoji">💡</div><h3>Iluminat ambiental</h3></div>
+</div>
+</section>
+
+<section id="produse">
+<h2 class="section-title">PRODUSELE MAGAZINULUI</h2>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Caută un produs..." oninput="renderProducts()">
+<select id="categoryFilter" onchange="renderProducts()">
+<option value="">Toate categoriile</option>
+<option>Subwoofere</option>
+<option>Amplificatoare</option>
+<option>Difuzoare auto</option>
+<option>Tweetere</option>
+<option>Procesoare DSP</option>
+<option>Cabluri</option>
+<option>Baterii audio</option>
+<option>Incinte audio</option>
+<option>Accesorii SPL</option>
+<option>Iluminat ambiental</option>
+</select>
+</div>
+<div class="product-grid" id="productGrid"></div>
+<p style="color:#999;margin-top:18px;font-size:13px">
+Produsele sunt exemple demonstrative. Prețurile și disponibilitatea se confirmă la cerere.
+</p>
+</section>
+
+<section id="cos">
+<h2 class="section-title">COȘUL MEU</h2>
+<div class="cart">
+<div id="cartItems">Coșul este gol.</div>
+<p class="cart-total" id="cartTotal">Produse: 0</p>
+<p class="cart-note">Prețurile și disponibilitatea vor fi confirmate prin WhatsApp.</p>
+<button class="btn" onclick="sendOrder()">TRIMITE COMANDA PE WHATSAPP</button>
+</div>
+</section>
+
+<footer id="contact">
+<h2>A.R.S SOUND</h2>
+<p>PUTEREA SUNETULUI. FĂRĂ COMPROMISURI.</p>
+<p style="margin-top:12px">Telefon / WhatsApp: 0739171526</p>
+<p style="margin-top:12px">MIREL ALEXANDRU – FONDATOR</p>
+<p style="margin-top:12px">© 2026 A.R.S SOUND</p>
+</footer>
+
+<script>
+const products = [
+{name:"Subwoofer auto",category:"Subwoofere",price:0,emoji:"🔊"},
+{name:"Subwoofer SPL",category:"Subwoofere",price:0,emoji:"💥"},
+{name:"Amplificator mono",category:"Amplificatoare",price:0,emoji:"⚡"},
+{name:"Amplificator 4 canale",category:"Amplificatoare",price:0,emoji:"🔌"},
+{name:"Difuzoare auto 16 cm",category:"Difuzoare auto",price:0,emoji:"🎵"},
+{name:"Difuzoare auto 20 cm",category:"Difuzoare auto",price:0,emoji:"🔊"},
+{name:"Tweetere auto",category:"Tweetere",price:0,emoji:"📢"},
+{name:"Procesor DSP",category:"Procesoare DSP",price:0,emoji:"🎚️"},
+{name:"Kit cabluri alimentare",category:"Cabluri",price:0,emoji:"🔌"},
+{name:"Baterie pentru Car Audio",category:"Baterii audio",price:0,emoji:"🔋"},
+{name:"Incintă subwoofer",category:"Incinte audio",price:0,emoji:"📦"},
+{name:"Accesorii SPL",category:"Accesorii SPL",price:0,emoji:"💥"},
+{name:"Iluminat ambiental auto",category:"Iluminat ambiental",price:0,emoji:"💡"}
+];
+
+let cart=[];
+
+function filterCategory(category){
+document.getElementById("categoryFilter").value=category;
+document.getElementById("produse").scrollIntoView({behavior:"smooth"});
+renderProducts();
+}
+
+function renderProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("categoryFilter").value;
+const filtered=products.filter(p=>
+p.name.toLowerCase().includes(search)&&
+(!category||p.category===category)
+);
+const grid=document.getElementById("productGrid");
+grid.innerHTML="";
+
+filtered.forEach(p=>{
+const card=document.createElement("div");
+card.className="product";
+card.innerHTML=`
+<div class="product-image">${p.emoji}</div>
+<div class="product-info">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<div class="price">Preț la cerere</div>
+<button class="btn" onclick="addToCart('${p.name}')">ADAUGĂ ÎN COȘ</button>
+</div>`;
+grid.appendChild(card);
+});
+
+if(!filtered.length)grid.innerHTML="<p>Nu am găsit produse.</p>";
+}
+
+function addToCart(name){
+const found=cart.find(p=>p.name===name);
+if(found)found.quantity++;
+else cart.push({name:name,quantity:1});
+renderCart();
+}
+
+function removeFromCart(name){
+cart=cart.filter(p=>p.name!==name);
+renderCart();
+}
+
+function renderCart(){
+const area=document.getElementById("cartItems");
+const total=document.getElementById("cartTotal");
+
+if(!cart.length){
+area.textContent="Coșul este gol.";
+total.textContent="Produse: 0";
+return;
+}
+
+area.innerHTML="";
+let count=0;
+
+cart.forEach(p=>{
+count+=p.quantity;
+const line=document.createElement("div");
+line.className="cart-item";
+
+const name=document.createElement("span");
+name.textContent=p.name+" × "+p.quantity;
+
+const remove=document.createElement("button");
+remove.textContent="Șterge";
+remove.onclick=()=>removeFromCart(p.name);
+
+line.appendChild(name);
+line.appendChild(remove);
+area.appendChild(line);
+});
+
+total.textContent="Produse: "+count;
+}
+
+function sendOrder(){
+if(!cart.length){
+alert("Coșul este gol!");
+return;
+}
+
+const phone="40739171526";
+
+const productsList=cart.map(p=>
+"- "+p.name+" x "+p.quantity
+).join("\n");
+
+const message=
+"Bună ziua! Doresc o ofertă pentru următoarele produse de la A.R.S SOUND:\n\n"+
+productsList+
+"\n\nVă rog să-mi comunicați prețul și disponibilitatea.";
+
+const url="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+
+window.open(url,"_blank");
+}
+
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>
+
+Deschide WhatsApp
+WhatsApp: mai mult de 2 miliarde de utilizatori
+          din peste 180 de 
