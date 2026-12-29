@@ -3,40 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reiss Audio RS-M88AX | A.R.S SOUND</title>
-<meta name="description" content="Set 2 difuzoare Reiss Audio RS-M88AX de 20 cm pentru Car Audio si SPL. Comanda la A.R.S SOUND.">
+<title>Produs | A.R.S SOUND</title>
 
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#080808;padding:25px;border-bottom:2px solid #e32636;font-size:28px;font-weight:bold}
-header span{color:#e32636}
-.container{max-width:1200px;margin:auto;padding:25px}
+header{background:#080808;border-bottom:2px solid #e32636;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:28px;font-weight:900}
+.logo span{color:#e32636}
 a{color:white;text-decoration:none}
-.product{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:30px}
+.container{max-width:1250px;margin:auto;padding:25px}
+.breadcrumb{color:#aaa;font-size:14px;margin-bottom:20px}
+h1{font-size:28px;margin-bottom:10px}
+.code{color:#999;font-size:13px;margin-bottom:25px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:25px}
 .gallery{background:white;border-radius:10px;padding:15px}
-.main-image{width:100%;height:380px;object-fit:contain}
-.thumbnails{display:flex;gap:10px;margin-top:15px}
-.thumbnails img{width:23%;height:85px;object-fit:contain;border:2px solid #ddd;border-radius:5px;cursor:pointer}
+.main-image{width:100%;height:420px;object-fit:contain}
+.thumbnails{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.thumbnails img{width:85px;height:85px;object-fit:contain;border:2px solid #ddd;border-radius:6px;cursor:pointer}
 .thumbnails img:hover{border-color:#e32636}
-.info{background:#1b1b1b;padding:25px;border-radius:10px}
-h1{font-size:30px}
-.brand{color:#e32636;font-weight:bold}
-.price{color:#e32636;font-size:38px;font-weight:bold}
-.stock{color:#aaa}
-button,.call{display:block;background:#e32636;color:white;border:0;padding:17px;width:100%;font-size:16px;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:15px;text-align:center}
-.whatsapp{background:#168a45}
-.call{background:#333}
-.details{background:#1b1b1b;padding:25px;margin-top:30px;border-radius:10px}
+.info{background:#1b1b1b;border:1px solid #333;border-radius:10px;padding:25px}
+.price{font-size:38px;color:#ffc107;font-weight:900}
+.stock{color:#ccc;margin:15px 0}
+.order-row{display:flex;gap:12px;margin:25px 0;align-items:center;flex-wrap:wrap}
+.quantity{display:flex;align-items:center;border:1px solid #555;border-radius:6px;overflow:hidden}
+.quantity button{background:#292929;color:white;border:0;padding:15px;cursor:pointer;font-size:20px}
+.quantity span{padding:0 16px}
+.btn{background:#e32636;color:white;border:0;border-radius:6px;padding:16px;font-weight:bold;cursor:pointer;font-size:15px;text-align:center;display:inline-block}
+.add{flex:1}
+.whatsapp{display:block;background:#168a45;margin-top:20px}
+.call{display:block;background:#333;margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}
+.spec{background:#242424;border:1px solid #444;border-radius:6px;padding:14px}
+.spec small{color:#aaa;display:block;margin-bottom:7px}
+.spec strong{color:#ffc107}
+.details{background:#1b1b1b;border-radius:10px;padding:25px;margin-top:30px}
+.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.benefit{background:#242424;padding:20px 10px;text-align:center;border-radius:6px;font-size:13px}
+footer{text-align:center;border-top:2px solid #e32636;padding:30px;margin-top:40px;color:#aaa}
 p{line-height:1.6}
-footer{text-align:center;padding:30px;border-top:2px solid #e32636;margin-top:40px}
-table{width:100%;border-collapse:collapse}
-td{padding:14px;border-bottom:1px solid #333}
-td:first-child{color:#aaa}
-@media(max-width:700px){
+@media(max-width:750px){
 .product{grid-template-columns:1fr}
-.main-image{height:280px}
-h1{font-size:24px}
+.main-image{height:290px}
+h1{font-size:22px}
+.container{padding:15px}
+.logo{font-size:22px}
 }
 </style>
 </head>
@@ -44,130 +55,285 @@ h1{font-size:24px}
 <body>
 
 <header>
-<a href="index.html"><span>A.R.S</span> SOUND</a>
+<a class="logo" href="index.html"><span>A.R.S</span> SOUND</a>
+<a class="btn" id="cartLink" href="index.html#cos">🛒 Coș (0)</a>
 </header>
 
 <div class="container">
 
-<a href="index.html">← Înapoi la magazin</a>
+<div class="breadcrumb">
+<a href="index.html">Acasă</a> / <span id="category"></span>
+</div>
 
-<div class="product">
+<h1 id="productName">Se încarcă produsul...</h1>
+<div class="code" id="productCode"></div>
+
+<div class="product" id="productArea" hidden>
 
 <div class="gallery">
-
-<img id="mainImage" class="main-image" src="428499610_big.jpg" alt="Reiss Audio RS-M88AX">
-
-<div class="thumbnails">
-
-<img src="428499610_big.jpg" onclick="changeImage(this.src)" alt="Imagine principala">
-
-<img src="RS-M88AX-2_square.jpg" onclick="changeImage(this.src)" alt="Imagine 2">
-
-<img src="RS-M88AX-3_square.jpg" onclick="changeImage(this.src)" alt="Imagine 3">
-
-<img src="RS-M88AX-4_square.jpg" onclick="changeImage(this.src)" alt="Imagine 4">
-
-</div>
+<img id="mainImage" class="main-image" alt="Imagine produs">
+<div class="thumbnails" id="thumbnails"></div>
 </div>
 
 <div class="info">
 
-<p class="brand">REISS AUDIO</p>
+<div class="price" id="price"></div>
+<div class="stock" id="stock"></div>
 
-<h1>Set 2 difuzoare Reiss Audio RS-M88AX - 20 cm</h1>
+<div class="order-row">
+<div class="quantity">
+<button onclick="changeQuantity(-1)">−</button>
+<span id="quantity">1</span>
+<button onclick="changeQuantity(1)">+</button>
+</div>
 
-<p>Difuzoare auto pentru sisteme Car Audio și proiecte SPL.</p>
+<button class="btn add" onclick="addProduct()">
+🛒 Adaugă în coș
+</button>
+</div>
 
-<div class="price">569 lei</div>
+<p id="confirmation" role="status"></p>
 
-<p class="stock">Disponibilitate la cerere</p>
+<div class="specs" id="specs"></div>
 
-<button class="whatsapp" onclick="orderProduct()">
-COMANDĂ PE WHATSAPP
+<button class="btn whatsapp" style="width:100%" onclick="askWhatsApp()">
+Întreabă un specialist pe WhatsApp
 </button>
 
-<a class="call" href="tel:+40739171526">
-SUNĂ ACUM: 0739 171 526
+<a class="btn call" href="tel:+40739171526">
+📞 0739 171 526
 </a>
 
-<p>Contactează-ne pentru informații, disponibilitate și comenzi.</p>
+<div class="benefits">
+<div class="benefit">📦<br>Comenzi la cerere</div>
+<div class="benefit">🎧<br>Consultanță Car Audio</div>
+<div class="benefit">📞<br>Suport telefonic</div>
+<div class="benefit">🔊<br>Echipamente Car Audio</div>
+</div>
 
 </div>
 </div>
 
 <div class="details">
-
 <h2>Descriere produs</h2>
-
-<p>Set de două difuzoare Reiss Audio RS-M88AX, destinate pasionaților de sisteme audio auto și proiecte SPL.</p>
-
-<p>O alegere pentru proiectele Car Audio în care puterea și prezența sunetului sunt importante.</p>
-
-<h2>Caracteristici tehnice</h2>
-
-<table>
-<tr>
-<td>Producător</td>
-<td>Reiss Audio</td>
-</tr>
-
-<tr>
-<td>Model</td>
-<td>RS-M88AX</td>
-</tr>
-
-<tr>
-<td>Diametru</td>
-<td>20 cm / 8 inch</td>
-</tr>
-
-<tr>
-<td>Cantitate</td>
-<td>2 difuzoare</td>
-</tr>
-
-<tr>
-<td>Categorie</td>
-<td>Difuzoare auto</td>
-</tr>
-
-<tr>
-<td>Utilizare</td>
-<td>Car Audio / SPL</td>
-</tr>
-</table>
-
+<p id="description"></p>
 </div>
+
 </div>
 
 <footer>
-
 <h2>A.R.S SOUND</h2>
-
 <p>PUTEREA SUNETULUI. FĂRĂ COMPROMISURI.</p>
-
 <p>Telefon / WhatsApp: 0739 171 526</p>
-
 <p>© 2026 A.R.S SOUND</p>
-
 </footer>
 
 <script>
+const CART_KEY="ars_cart_v1";
+const CATALOG_KEY="ars_catalog_v1";
+const API="https://ars-product-importer.achimmirelalex.workers.dev/products";
 
-function changeImage(src){
-document.getElementById("mainImage").src=src;
+let product=null;
+let quantity=1;
+
+function readStorage(key,fallback){
+try{
+return JSON.parse(localStorage.getItem(key))||fallback;
+}catch(e){
+return fallback;
+}
 }
 
-function orderProduct(){
-
-const message="Buna ziua! Doresc sa comand setul de 2 difuzoare Reiss Audio RS-M88AX, la pretul de 569 lei, de la A.R.S SOUND.";
-
-window.open("https://wa.me/40739171526?text="+encodeURIComponent(message),"_blank");
-
+function updateCart(){
+const cart=readStorage(CART_KEY,[]);
+const count=cart.reduce((sum,p)=>sum+Number(p.quantity||0),0);
+document.getElementById("cartLink").textContent="🛒 Coș ("+count+")";
 }
 
+function changeQuantity(amount){
+quantity=Math.max(1,Math.min(999,quantity+amount));
+document.getElementById("quantity").textContent=quantity;
+}
+
+function safeImage(src){
+try{
+const url=new URL(src,location.href);
+return ["http:","https:"].includes(url.protocol)?url.href:"";
+}catch(e){
+return "";
+}
+}
+
+function renderProduct(){
+document.title=product.name+" | A.R.S SOUND";
+document.getElementById("productName").textContent=product.name;
+document.getElementById("category").textContent=product.category||"Car Audio";
+document.getElementById("productCode").textContent=product.code?"Cod produs: "+product.code:"";
+document.getElementById("price").textContent=Number(product.price)>0?Number(product.price).toFixed(2)+" lei":"Preț la cerere";
+document.getElementById("stock").textContent=product.stock||"Disponibilitate la cerere";
+document.getElementById("description").textContent=product.description||"Contactează-ne pentru detalii despre produs.";
+
+let images=[
+product.image,
+...(Array.isArray(product.images)?product.images:[])
+];
+
+if(product.name.includes("RS-M88AX")){
+images.push(
+"428499610_big.jpg",
+"RS-M88AX-2_square.jpg",
+"RS-M88AX-3_square.jpg",
+"RS-M88AX-4_square.jpg"
+);
+}
+
+images=[...new Set(images.filter(Boolean).map(safeImage).filter(Boolean))];
+
+const main=document.getElementById("mainImage");
+const gallery=document.getElementById("thumbnails");
+gallery.replaceChildren();
+
+if(images.length){
+main.src=images[0];
+main.hidden=false;
+}else{
+main.hidden=true;
+gallery.textContent="Imagine indisponibilă";
+gallery.style.color="#333";
+}
+
+images.forEach(src=>{
+const img=document.createElement("img");
+img.src=src;
+img.alt=product.name;
+img.onclick=()=>main.src=src;
+gallery.appendChild(img);
+});
+
+const specs=document.getElementById("specs");
+specs.replaceChildren();
+
+const data={
+"Categorie":product.category,
+"Producător":product.brand,
+"Model":product.model,
+"Dimensiune":product.size,
+"Putere RMS":product.rms,
+"Impedanță":product.impedance
+};
+
+if(product.specs&&typeof product.specs==="object"&&!Array.isArray(product.specs)){
+Object.assign(data,product.specs);
+}
+
+if(product.name.includes("RS-M88AX")){
+data["Producător"]="Reiss Audio";
+data["Model"]="RS-M88AX";
+data["Dimensiune"]="20 cm";
+data["Cantitate"]="Set 2 difuzoare";
+}
+
+Object.entries(data).forEach(([key,value])=>{
+if(value===undefined||value===null||value==="")return;
+
+const box=document.createElement("div");
+box.className="spec";
+
+const label=document.createElement("small");
+label.textContent=key;
+
+const strong=document.createElement("strong");
+strong.textContent=value;
+
+box.append(label,strong);
+specs.appendChild(box);
+});
+
+document.getElementById("productArea").hidden=false;
+document.getElementById("productArea").style.display="grid";
+}
+
+function addProduct(){
+if(!product)return;
+
+const cart=readStorage(CART_KEY,[]);
+const found=cart.find(p=>p.name===product.name);
+
+if(found){
+found.quantity+=quantity;
+}else{
+cart.push({
+name:product.name,
+quantity:quantity
+});
+}
+
+localStorage.setItem(CART_KEY,JSON.stringify(cart));
+
+const catalog=readStorage(CATALOG_KEY,[]);
+const updated=catalog.filter(p=>p.name!==product.name);
+updated.push(product);
+localStorage.setItem(CATALOG_KEY,JSON.stringify(updated));
+
+updateCart();
+
+document.getElementById("confirmation").textContent="✓ Produs adăugat în coș!";
+}
+
+function askWhatsApp(){
+if(!product)return;
+
+const message="Bună ziua! Doresc informații despre "+product.name+". Cantitate: "+quantity+". Vă rog să confirmați prețul și disponibilitatea.";
+
+window.open("https://wa.me/40739171526?text="+encodeURIComponent(message),"_blank","noopener");
+}
+
+async function loadProduct(){
+const name=new URLSearchParams(location.search).get("name")||"Set 2 difuzoare Reiss Audio RS-M88AX - 20 cm";
+
+const catalog=readStorage(CATALOG_KEY,[]);
+product=catalog.find(p=>p.name===name)||null;
+
+if(!product&&name==="Set 2 difuzoare Reiss Audio RS-M88AX - 20 cm"){
+product={
+name:name,
+category:"Difuzoare auto",
+price:569,
+image:"428499610_big.jpg",
+description:"Set de 2 difuzoare de 20 cm pentru Car Audio și SPL.",
+stock:"Disponibilitate la cerere"
+};
+}
+
+if(product)renderProduct();
+
+try{
+const response=await fetch(API);
+if(response.ok){
+const items=await response.json();
+
+if(Array.isArray(items)){
+const fresh=items.find(p=>p.name===name);
+if(fresh){
+product={...product,...fresh};
+renderProduct();
+}
+}
+}
+}catch(e){
+console.error(e);
+}
+
+if(!product){
+document.getElementById("productName").textContent="Produs indisponibil";
+}
+}
+
+document.getElementById("productArea").style.display="none";
+
+updateCart();
+loadProduct();
 </script>
 
 </body>
 </html>
- 
