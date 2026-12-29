@@ -404,15 +404,17 @@ const productId = Number(arsEl("arsProduct").value);
 const supplierId = Number(arsEl("arsSupplier").value);
 const purchase = arsEl("arsPurchase").value;
 
-if(!productId || !supplierId ||
-purchase==="" || Number(purchase)<0){
-throw new Error("Completeaza toate campurile");
+if (!productId || !supplierId ||
+    (purchase.trim() !== "" &&
+    (!Number.isFinite(Number(purchase)) ||
+    Number(purchase) <= 0))) {
+  throw new Error("Verifica datele introduse");
 }
 
 await arsRequest("/assign-supplier","POST",{
 product_id:productId,
 supplier_id:supplierId,
-purchase_price:Number(purchase)
+purchase_price: purchase.trim() === "" ? null : Number(purchase)
 });
 
 await arsLoadProducts();
