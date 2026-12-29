@@ -114,8 +114,391 @@ btn.disabled = false;
 
 });
 </script>
+<style>
+.ars-panel{
+max-width:1000px;
+margin:25px auto;
+padding:20px;
+background:#181818;
+border:1px solid #444;
+border-radius:12px;
+color:white;
+}
+.ars-panel input,.ars-panel select{
+width:100%;
+padding:12px;
+margin:6px 0;
+background:#252525;
+color:white;
+border:1px solid #555;
+border-radius:6px;
+}
+.ars-panel button{
+background:#d60000;
+color:white;
+padding:12px;
+margin:8px 0;
+border:0;
+border-radius:6px;
+cursor:pointer;
+}
+.ars-panel h2{color:#ff3333}
+.ars-row{
+padding:15px;
+margin:10px 0;
+background:#252525;
+border-radius:8px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+</style>
 
+<section class="ars-panel">
+<h2>ADMINISTRARE A.R.S SOUND</h2>
+
+<label>Cheie administrator</label>
+<input id="arsKey" type="password"
+placeholder="Introdu cheia ADMIN_KEY">
+
+<button onclick="arsRefresh()">
+Incarca panoul
+</button>
+
+<p id="arsStatus"></p>
+</section>
+
+<section class="ars-panel">
+<h2>Adauga furnizor</h2>
+
+<input id="sName" placeholder="Nume furnizor">
+<input id="sWebsite" placeholder="Website furnizor">
+<input id="sContact" placeholder="Persoana de contact">
+<input id="sEmail" type="email" placeholder="Email">
+<input id="sPhone" placeholder="Telefon">
+<input id="sMarkup" type="number" min="0"
+placeholder="Adaos comercial %" value="20">
+
+<label>Metoda de livrare</label>
+<select id="sMethod">
+<option value="shop">La magazinul nostru</option>
+<option value="direct">Direct la client</option>
+<option value="both">Ambele variante</option>
+</select>
+
+<label>Termen minim - zile</label>
+<input id="sMin" type="number" min="0" value="2">
+
+<label>Termen maxim - zile</label>
+<input id="sMax" type="number" min="0" value="4">
+
+<button onclick="arsSaveSupplier()">
+Salveaza furnizor
+</button>
+
+<h3>Furnizori existenti</h3>
+<div id="arsSuppliers"></div>
+</section>
+
+<section class="ars-panel">
+<h2>Asociaza produs cu furnizor</h2>
+
+<label>Alege produsul</label>
+<select id="arsProduct"></select>
+
+<label>Alege furnizorul</label>
+<select id="arsSupplier"></select>
+
+<label>Pret de achizitie - lei</label>
+<input id="arsPurchase" type="number"
+min="0" step="0.01" placeholder="Pret achizitie">
+
+<button onclick="arsAssign()">
+Salveaza asocierea
+</button>
+
+<h3>Produse existente</h3>
+<div id="arsProducts"></div>
+</section>
+
+<section class="ars-panel">
+<h2>Comenzi clienti</h2>
+
+<button onclick="arsRun(arsLoadOrders)">
+Actualizeaza comenzile
+</button>
+
+<div id="arsOrders"></div>
+<div id="arsOrderDetails"></div>
+</section>
+
+<script>
+const arsAPI =
+"https://ars-product-importer.achimmirelalex.workers.dev";
+
+const arsEl = id => document.getElementById(id);
+
+function arsMessage(message){
+arsEl("arsStatus").textContent = message;
+}
+
+async function arsRequest(path,method="GET",body=null){
+
+const key = arsEl("arsKey").value.trim();
+
+if(!key){
+throw new Error("Introdu cheia de administrator");
+}
+
+const options = {
+method:method,
+cache:"no-store",
+headers:{
+"Authorization":"Bearer "+key,
+"Content-Type":"application/json"
+}
+};
+
+if(body !== null){
+options.body = JSON.stringify(body);
+}
+
+const response = await fetch(arsAPI+path,options);
+const data = await response.json();
+
+if(!response.ok){
+throw new Error(data.error || "Eroare server");
+}
+
+return data;
+}
+
+async function arsRun(action){
+try{
+arsMessage("Se incarca...");
+await action();
+arsMessage("Operatiune finalizata cu succes");
+}catch(error){
+arsMessage(error.message);
+alert(error.message);
+}
+}
+
+function arsCard(container,text){
+const card = document.createElement("div");
+card.className = "ars-row";
+card.textContent = text;
+container.appendChild(card);
+return card;
+}
+
+function arsOption(select,value,text){
+const option = document.createElement("option");
+option.value = value;
+option.textContent = text;
+select.appendChild(option);
+}
+
+async function arsLoadSuppliers(){
+
+const data = await arsRequest("/suppliers");
+const suppliers = Array.isArray(data)
+? data : data.suppliers || data.results || [];
+
+const list = arsEl("arsSuppliers");
+const select = arsEl("arsSupplier");
+
+list.replaceChildren();
+select.replaceChildren();
+
+arsOption(select,"","Alege furnizor");
+
+for(const s of suppliers){
+
+arsOption(select,s.id,s.name);
+
+arsCard(list,
+s.name+
+"\nWebsite: "+(s.website || "-")+
+"\nTelefon: "+(s.phone || "-")+
+"\nAdaos: "+s.markup+"%"+
+"\nLivrare: "+s.delivery_method+
+"\nTermen: "+s.delivery_days_min+
+" - "+s.delivery_days_max+" zile"
+);
+}
+}
+
+function arsSaveSupplier(){
+arsRun(async()=>{
+
+const name = arsEl("sName").value.trim();
+const min = Number(arsEl("sMin").value);
+const max = Number(arsEl("sMax").value);
+const markup = Number(arsEl("sMarkup").value);
+
+if(!name || min<0 || max<min || markup<0){
+throw new Error("Verifica datele furnizorului");
+}
+
+await arsRequest("/suppliers","POST",{
+name:name,
+website:arsEl("sWebsite").value,
+contact:arsEl("sContact").value,
+email:arsEl("sEmail").value,
+phone:arsEl("sPhone").value,
+markup:markup,
+delivery_method:arsEl("sMethod").value,
+delivery_days_min:min,
+delivery_days_max:max
+});
+
+await arsLoadSuppliers();
+
+arsEl("sName").value="";
+arsEl("sWebsite").value="";
+arsEl("sContact").value="";
+arsEl("sEmail").value="";
+arsEl("sPhone").value="";
+
+alert("Furnizor salvat!");
+});
+}
+
+async function arsLoadProducts(){
+
+const data = await arsRequest("/admin-products");
+const products = Array.isArray(data)
+? data : data.products || data.results || [];
+
+const list = arsEl("arsProducts");
+const select = arsEl("arsProduct");
+
+list.replaceChildren();
+select.replaceChildren();
+
+arsOption(select,"","Alege produs");
+
+for(const p of products){
+
+arsOption(select,p.id,p.name);
+
+const profit = p.purchase_price == null
+? "Necalculat"
+: (Number(p.price)-Number(p.purchase_price))
+.toFixed(2)+" lei";
+
+arsCard(list,
+p.name+
+"\nFurnizor: "+(p.supplier_name || "Neasociat")+
+"\nAchizitie: "+(p.purchase_price ?? "-")+" lei"+
+"\nVanzare: "+p.price+" lei"+
+"\nDiferenta bruta: "+profit
+);
+}
+}
+
+function arsAssign(){
+arsRun(async()=>{
+
+const productId = Number(arsEl("arsProduct").value);
+const supplierId = Number(arsEl("arsSupplier").value);
+const purchase = arsEl("arsPurchase").value;
+
+if(!productId || !supplierId ||
+purchase==="" || Number(purchase)<0){
+throw new Error("Completeaza toate campurile");
+}
+
+await arsRequest("/assign-supplier","POST",{
+product_id:productId,
+supplier_id:supplierId,
+purchase_price:Number(purchase)
+});
+
+await arsLoadProducts();
+
+alert("Produs asociat furnizorului!");
+});
+}
+
+async function arsLoadOrders(){
+
+const data = await arsRequest("/admin-orders");
+const orders = Array.isArray(data)
+? data : data.orders || data.results || [];
+
+const list = arsEl("arsOrders");
+
+list.replaceChildren();
+arsEl("arsOrderDetails").replaceChildren();
+
+if(!orders.length){
+arsCard(list,"Momentan nu exista comenzi.");
+}
+
+for(const o of orders){
+
+const card = arsCard(list,
+"Comanda #"+o.id+
+"\nClient: "+o.customer_name+
+"\nTelefon: "+o.phone+
+"\nLocalitate: "+(o.city || "-")+
+"\nAdresa: "+(o.address || "-")+
+"\nPlata: "+(o.payment_method || "-")+
+"\nTotal: "+o.total+" lei"+
+"\nStatus: "+o.status+
+"\nData: "+o.created_at+"\n"
+);
+
+const button = document.createElement("button");
+button.textContent = "Vezi produsele comenzii";
+button.onclick = ()=>arsRun(
+()=>arsLoadOrderItems(o.id)
+);
+card.appendChild(button);
+}
+}
+
+async function arsLoadOrderItems(id){
+
+const data = await arsRequest(
+"/admin-order-items?id="+encodeURIComponent(id)
+);
+
+const items = Array.isArray(data)
+? data : data.items || data.results || [];
+
+const list = arsEl("arsOrderDetails");
+
+list.replaceChildren();
+
+arsCard(list,"DETALII COMANDA #"+id);
+
+for(const p of items){
+
+arsCard(list,
+p.product_name+
+"\nCantitate: "+p.quantity+
+"\nFurnizor: "+(p.supplier_name || "-")+
+"\nAchizitie: "+(p.purchase_price ?? "-")+" lei"+
+"\nVanzare: "+p.sale_price+" lei"+
+"\nLivrare: "+(p.delivery_method || "-")+
+"\nCurier: "+(p.courier || "-")+
+"\nAWB: "+(p.tracking_number || "-")+
+"\nStatus: "+p.status
+);
+}
+
+list.scrollIntoView({behavior:"smooth"});
+}
+
+function arsRefresh(){
+arsRun(async()=>{
+await arsLoadSuppliers();
+await arsLoadProducts();
+await arsLoadOrders();
+});
+}
+</script>
 </body>
 </html>
-Compune
-Scrie pentru Mirel Alexandru
