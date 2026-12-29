@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reiss Audio RS-M88AX | A.R.S SOUND</title>
+<meta name="description" content="Set 2 difuzoare Reiss Audio RS-M88AX de 20 cm pentru Car Audio si SPL. Comanda la A.R.S SOUND.">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:25px;border-bottom:2px solid #e32636;font-size:28px;font-weight:bold}
+header span{color:#e32636}
+.container{max-width:1200px;margin:auto;padding:25px}
+a{color:white;text-decoration:none}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:30px}
+.gallery{background:white;border-radius:10px;padding:15px}
+.main-image{width:100%;height:380px;object-fit:contain}
+.thumbnails{display:flex;gap:10px;margin-top:15px}
+.thumbnails img{width:23%;height:85px;object-fit:contain;border:2px solid #ddd;border-radius:5px;cursor:pointer}
+.thumbnails img:hover{border-color:#e32636}
+.info{background:#1b1b1b;padding:25px;border-radius:10px}
+h1{font-size:30px}
+.brand{color:#e32636;font-weight:bold}
+.price{color:#e32636;font-size:38px;font-weight:bold}
+.stock{color:#aaa}
+button,.call{display:block;background:#e32636;color:white;border:0;padding:17px;width:100%;font-size:16px;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:15px;text-align:center}
+.whatsapp{background:#168a45}
+.call{background:#333}
+.details{background:#1b1b1b;padding:25px;margin-top:30px;border-radius:10px}
+p{line-height:1.6}
+footer{text-align:center;padding:30px;border-top:2px solid #e32636;margin-top:40px}
+table{width:100%;border-collapse:collapse}
+td{padding:14px;border-bottom:1px solid #333}
+td:first-child{color:#aaa}
+@media(max-width:700px){
+.product{grid-template-columns:1fr}
+.main-image{height:280px}
+h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html"><span>A.R.S</span> SOUND</a>
+</header>
+
+<div class="container">
+
+<a href="index.html">← Înapoi la magazin</a>
+
+<div class="product">
+
+<div class="gallery">
+
+<img id="mainImage" class="main-image" src="428499610_big.jpg" alt="Reiss Audio RS-M88AX">
+
+<div class="thumbnails">
+
+<img src="428499610_big.jpg" onclick="changeImage(this.src)" alt="Imagine principala">
+
+<img src="RS-M88AX-2_square.jpg" onclick="changeImage(this.src)" alt="Imagine 2">
+
+<img src="RS-M88AX-3_square.jpg" onclick="changeImage(this.src)" alt="Imagine 3">
+
+<img src="RS-M88AX-4_square.jpg" onclick="changeImage(this.src)" alt="Imagine 4">
+
+</div>
+</div>
+
+<div class="info">
+
+<p class="brand">REISS AUDIO</p>
+
+<h1>Set 2 difuzoare Reiss Audio RS-M88AX - 20 cm</h1>
+
+<p>Difuzoare auto pentru sisteme Car Audio și proiecte SPL.</p>
+
+<div class="price">569 lei</div>
+
+<p class="stock">Disponibilitate la cerere</p>
+
+<button class="whatsapp" onclick="orderProduct()">
+COMANDĂ PE WHATSAPP
+</button>
+
+<a class="call" href="tel:+40739171526">
+SUNĂ ACUM: 0739 171 526
+</a>
+
+<p>Contactează-ne pentru informații, disponibilitate și comenzi.</p>
+
+</div>
+</div>
+
+<div class="details">
+
+<h2>Descriere produs</h2>
+
+<p>Set de două difuzoare Reiss Audio RS-M88AX, destinate pasionaților de sisteme audio auto și proiecte SPL.</p>
+
+<p>O alegere pentru proiectele Car Audio în care puterea și prezența sunetului sunt importante.</p>
+
+<h2>Caracteristici tehnice</h2>
+
+<table>
+<tr>
+<td>Producător</td>
+<td>Reiss Audio</td>
+</tr>
+
+<tr>
+<td>Model</td>
+<td>RS-M88AX</td>
+</tr>
+
+<tr>
+<td>Diametru</td>
+<td>20 cm / 8 inch</td>
+</tr>
+
+<tr>
+<td>Cantitate</td>
+<td>2 difuzoare</td>
+</tr>
+
+<tr>
+<td>Categorie</td>
+<td>Difuzoare auto</td>
+</tr>
+
+<tr>
+<td>Utilizare</td>
+<td>Car Audio / SPL</td>
+</tr>
+</table>
+
+</div>
+</div>
+
+<footer>
+
+<h2>A.R.S SOUND</h2>
+
+<p>PUTEREA SUNETULUI. FĂRĂ COMPROMISURI.</p>
+
+<p>Telefon / WhatsApp: 0739 171 526</p>
+
+<p>© 2026 A.R.S SOUND</p>
+
+</footer>
+
+<script>
+
+function changeImage(src){
+document.getElementById("mainImage").src=src;
+}
+
+function orderProduct(){
+
+const message="Buna ziua! Doresc sa comand setul de 2 difuzoare Reiss Audio RS-M88AX, la pretul de 569 lei, de la A.R.S SOUND.";
+
+window.open("https://wa.me/40739171526?text="+encodeURIComponent(message),"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
+ 
