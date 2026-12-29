@@ -553,7 +553,28 @@ throw new Error("Eroare server: "+response.status);
 }
 return response.json();
 }
+async function saveOrderStatus(id, status) {
+  const response = await fetch(
+    BASE + "/admin-order-status", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({id, status})
+    }
+  );
 
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(
+      data.error || "Eroare la salvare"
+    );
+  }
+
+  return data;
+}
 function arrayFrom(data){
 if(Array.isArray(data)) return data;
 for(const key of ["results","orders","products","items","data"]){
@@ -700,7 +721,40 @@ add(card,"div","muted",
 ?? "Neînregistrată"));
 
 const actions = add(card,"div","actions");
+const statusSelect = document.createElement("select");
 
+const statusOptions = [
+  "Noua",
+  "Confirmata",
+  "In pregatire",
+  "Expediata",
+  "Livrata",
+  "Anulata"
+];
+
+statusOptions.forEach(s => {
+  const option = document.createElement("option");
+  option.value = s;
+  option.textContent = s;
+  statusSelect.appendChild(option);
+});
+
+statusSelect.value = o.status || "Noua";
+actions.appendChild(statusSelect);
+
+statusSelect.addEventListener("change", async () => {
+  statusSelect.disabled = true;
+
+  try {
+    await saveOrderStatus(o.id, statusSelect.value);
+    await loadOrders();
+  } catch (error) {
+    alert(error.message);
+    statusSelect.value = o.status || "Noua";
+  } finally {
+    statusSelect.disabled = false;
+  }
+})
 button(actions,"Detalii client",
 ()=>showCustomer(o),true);
 
