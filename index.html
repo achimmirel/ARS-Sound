@@ -181,17 +181,19 @@ filtered.forEach(p=>{
 const card=document.createElement("div");
 card.className="product";
 card.innerHTML=`
-<div class="product-image">${p.emoji}</div>
+<div class="product-image">
+${p.image ? <img src="${p.image}" alt="${p.name}" style="width:100%;height:180px;object-fit:contain;"> : p.emoji}
+</div>
 <div class="product-info">
 <h3>${p.name}</h3>
 <p>${p.category}</p>
-<div class="price">Preț la cerere</div>
+<p>${p.rms ? "Putere: " + p.rms + " W RMS" : ""}</p>
+<p>${p.description || ""}</p>
+<p>${p.stock || "Disponibilitate la cerere"}</p>
+<div class="price">${p.price > 0 ? p.price + " lei" : "Preț la cerere"}</div>
 <button class="btn" onclick="addToCart('${p.name}')">ADAUGĂ ÎN COȘ</button>
 </div>`;
-grid.appendChild(card);
-});
 
-if(!filtered.length)grid.innerHTML="<p>Nu am găsit produse.</p>";
 }
 
 function addToCart(name){
