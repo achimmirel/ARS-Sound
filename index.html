@@ -158,7 +158,26 @@ const products = [
 {name:"Accesorii SPL",category:"Accesorii SPL",price:0,emoji:"💥"},
 {name:"Iluminat ambiental auto",category:"Iluminat ambiental",price:0,emoji:"💡"}
 ];
+async function loadImportedProducts() {
+  try {
+    const response = await fetch(
+      "https://ars-product-importer.achimmirelalex.workers.dev/products"
+    );
 
+    if (!response.ok) throw new Error("Eroare server");
+
+    const imported = await response.json();
+
+    if (Array.isArray(imported)) {
+      products.push(...imported);
+      renderProducts();
+    }
+  } catch (error) {
+    console.error("Eroare import produse:", error);
+  }
+}
+
+window.addEventListener("load", loadImportedProducts);
 let cart=[];
 
 function filterCategory(category){
