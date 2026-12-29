@@ -37,8 +37,6 @@ button:disabled{opacity:.5}
 <input type="url" id="url" placeholder="https://dbshop.ro/..." required>
 <label>Pret de achizitie (lei)</label>
 <input type="number" id="purchase_price" min="0.01" step="0.01" required>
-<label>Prețul tău de vânzare (lei)</label>
-<input type="number" id="price" min="0.01" step="0.01" required>
 
 <label>Marcă</label>
 <input id="brand" value="Reiss Audio" required>
@@ -89,7 +87,6 @@ headers: {
 body: JSON.stringify({
 url: el("url").value,
 purchase_price: Number(el("purchase_price").value),
-price: Number(el("price").value),
 brand: el("brand").value,
 category: el("category").value
 })
@@ -101,7 +98,6 @@ if(response.ok && data.success){
 result.style.color = "#00ff88";
 result.textContent = "PRODUS SALVAT CU SUCCES!";
 el("url").value = "";
-el("price").value = "";
 el("purchase_price").value = "";
 } else {
 result.style.color = "#ff5555";
