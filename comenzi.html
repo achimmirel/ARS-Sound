@@ -203,7 +203,45 @@ async function loadOrders(){
           : String(value);
 
       });
+const cell = row.insertCell();
+const btn = document.createElement("button");
+btn.type = "button";
+btn.textContent = "Vezi produsele";
+cell.appendChild(btn);
 
+btn.onclick = async () => {
+  btn.disabled = true;
+
+  try {
+    const url = new URL("/admin-order-items", API);
+    url.searchParams.set("id", order.id);
+
+    const res = await fetch(url, {
+      method: "GET",
+      headers: {
+        Authorization: "Bearer " + keyInput.value.trim()
+      },
+      cache: "no-store"
+    });
+
+    if (!res.ok) {
+      throw new Error("Eroare API: " + res.status);
+    }
+
+    const items = await res.json();
+
+    if (!btn.isConnected) return;
+
+    alert(items.length
+      ? JSON.stringify(items, null, 2)
+      : "Nu exista produse in aceasta comanda.");
+
+  } catch (error) {
+    if (btn.isConnected) alert(error.message);
+  } finally {
+    btn.disabled = false;
+  }
+};
     });
 
     ordersArea.appendChild(table);
