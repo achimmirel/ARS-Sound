@@ -35,7 +35,8 @@ button:disabled{opacity:.5}
 
 <label>Link produs furnizor</label>
 <input type="url" id="url" placeholder="https://dbshop.ro/..." required>
-
+<label>Pret de achizitie (lei)</label>
+<input type="number" id="purchase_price" min="0.01" step="0.01" required>
 <label>Prețul tău de vânzare (lei)</label>
 <input type="number" id="price" min="0.01" step="0.01" required>
 
@@ -87,6 +88,7 @@ headers: {
 },
 body: JSON.stringify({
 url: el("url").value,
+purchase_price: Number(el("purchase_price").value),
 price: Number(el("price").value),
 brand: el("brand").value,
 category: el("category").value
@@ -100,6 +102,7 @@ result.style.color = "#00ff88";
 result.textContent = "PRODUS SALVAT CU SUCCES!";
 el("url").value = "";
 el("price").value = "";
+el("purchase_price").value = "";
 } else {
 result.style.color = "#ff5555";
 result.textContent = data.error || data.message || "Importul a eșuat.";
