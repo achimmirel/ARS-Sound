@@ -480,6 +480,28 @@ sum.toFixed(2)+" lei"+
 
 renderCart();
 </script>
+<style>
+header nav{
+align-items:center;
+justify-content:center;
+}
+#cartButton{
+position:static;
+margin:0;
+padding:12px 16px;
+font-size:14px;
+white-space:nowrap;
+}
+nav a[href="#cos"]{
+display:none;
+}
+</style>
+
+<script>
+document.querySelector("header nav")
+.appendChild(document.getElementById("cartButton"));
+</script>
+
   
 </body>
 </html>
