@@ -502,6 +502,273 @@ document.querySelector("header nav")
 .appendChild(document.getElementById("cartButton"));
 </script>
 
+<style>
+.product-image{
+height:230px;
+background:#fff;
+cursor:pointer;
+padding:12px;
+}
+.product-image img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+.product{
+transition:.2s;
+}
+.product:hover{
+border-color:#e32636;
+}
+.product-info h3{
+cursor:pointer;
+min-height:44px;
+}
+.product-info h3:hover{
+color:#e32636;
+}
+.product .price{
+color:#ffc107;
+font-size:24px;
+}
+.product-grid{
+grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+}
+.product-actions{
+display:flex;
+gap:8px;
+align-items:center;
+}
+.product-quantity{
+display:flex;
+align-items:center;
+border:1px solid #555;
+border-radius:5px;
+}
+.product-quantity button{
+background:#292929;
+color:white;
+border:0;
+padding:10px;
+cursor:pointer;
+}
+.product-quantity span{
+padding:0 10px;
+}
+.product-actions .btn{
+flex:1;
+padding:12px 8px;
+}
+@media(max-width:600px){
+.product-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.product-image{
+height:150px;
+}
+.product-info{
+padding:10px;
+}
+.product-info h3{
+font-size:13px;
+}
+.product-actions{
+flex-wrap:wrap;
+}
+.product-actions .btn{
+width:100%;
+flex:auto;
+}
+}
+</style>
+
+<script>
+const ARS_CART_KEY="ars_cart_v1";
+const ARS_CATALOG_KEY="ars_catalog_v1";
+
+function arsRead(key,fallback){
+try{
+return JSON.parse(localStorage.getItem(key))||fallback;
+}catch(e){
+return fallback;
+}
+}
+
+cart=arsRead(ARS_CART_KEY,[]);
+
+function arsSaveCatalog(){
+const previous=arsRead(ARS_CATALOG_KEY,[]);
+const merged=new Map(previous.map(p=>[p.name,p]));
+
+products.forEach(p=>merged.set(p.name,p));
+
+localStorage.setItem(
+ARS_CATALOG_KEY,
+JSON.stringify([...merged.values()])
+);
+}
+
+function openProduct(name){
+arsSaveCatalog();
+
+location.href="produs.html?name="+encodeURIComponent(name);
+}
+
+const oldRenderCart=renderCart;
+
+renderCart=function(){
+localStorage.setItem(
+ARS_CART_KEY,
+JSON.stringify(cart)
+);
+
+const cached=arsRead(ARS_CATALOG_KEY,[]);
+const added=[];
+
+cart.forEach(item=>{
+if(!products.some(p=>p.name===item.name)){
+const saved=cached.find(p=>p.name===item.name);
+if(saved){
+products.push(saved);
+added.push(saved);
+}
+}
+});
+
+try{
+oldRenderCart();
+}finally{
+added.forEach(p=>{
+const i=products.indexOf(p);
+if(i>=0)products.splice(i,1);
+});
+}
+};
+
+renderProducts=function(){
+const search=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("categoryFilter").value;
+
+const filtered=products.filter(p=>
+typeof p.name==="string"&&
+p.name.toLowerCase().includes(search)&&
+(!category||p.category===category)
+);
+
+const grid=document.getElementById("productGrid");
+grid.replaceChildren();
+
+filtered.forEach(p=>{
+let qty=1;
+
+const card=document.createElement("div");
+card.className="product";
+
+const photo=document.createElement("div");
+photo.className="product-image";
+photo.onclick=()=>openProduct(p.name);
+
+if(p.image){
+const img=document.createElement("img");
+img.src=p.image;
+img.alt=p.name;
+img.loading="lazy";
+photo.appendChild(img);
+}else{
+photo.textContent=p.emoji||"🔊";
+}
+
+const info=document.createElement("div");
+info.className="product-info";
+
+const title=document.createElement("h3");
+title.textContent=p.name;
+title.onclick=()=>openProduct(p.name);
+
+const stock=document.createElement("p");
+stock.textContent=p.stock||"Disponibilitate la cerere";
+
+const price=document.createElement("div");
+price.className="price";
+price.textContent=Number(p.price)>0
+?Number(p.price).toFixed(2)+" lei"
+:"Preț la cerere";
+
+const actions=document.createElement("div");
+actions.className="product-actions";
+
+const quantityBox=document.createElement("div");
+quantityBox.className="product-quantity";
+
+const minus=document.createElement("button");
+minus.textContent="−";
+
+const number=document.createElement("span");
+number.textContent="1";
+
+const plus=document.createElement("button");
+plus.textContent="+";
+
+minus.onclick=()=>{
+qty=Math.max(1,qty-1);
+number.textContent=qty;
+};
+
+plus.onclick=()=>{
+qty=Math.min(999,qty+1);
+number.textContent=qty;
+};
+
+quantityBox.append(minus,number,plus);
+
+const add=document.createElement("button");
+add.className="btn";
+add.textContent="🛒 Adaugă";
+
+add.onclick=()=>{
+const found=cart.find(x=>x.name===p.name);
+
+if(found){
+found.quantity+=qty;
+}else{
+cart.push({
+name:p.name,
+quantity:qty
+});
+}
+
+arsSaveCatalog();
+renderCart();
+
+add.textContent="✓ Adăugat";
+
+setTimeout(()=>{
+add.textContent="🛒 Adaugă";
+},1200);
+};
+
+actions.append(quantityBox,add);
+info.append(title,stock,price,actions);
+card.append(photo,info);
+grid.appendChild(card);
+});
+
+arsSaveCatalog();
+renderCart();
+};
+
+renderProducts();
+
+if(location.hash==="#cos"){
+openCart();
+}
+
+window.addEventListener("pageshow",()=>{
+cart=arsRead(ARS_CART_KEY,[]);
+renderCart();
+});
+</script>
   
 </body>
 </html>
