@@ -283,10 +283,204 @@ window.open(url,"_blank");
 renderProducts();
 renderCart();
 </script>
+<style>
+#cartButton{
+position:fixed;
+top:15px;
+right:15px;
+z-index:999;
+background:#e32636;
+color:white;
+border:0;
+border-radius:8px;
+padding:14px 18px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 4px 15px #0008;
+}
+#cos{
+display:none;
+position:fixed;
+inset:0;
+z-index:1000;
+background:#101010;
+overflow-y:auto;
+padding:25px 5%;
+}
+#cos.open{
+display:block;
+}
+.cart-item{
+display:flex;
+align-items:flex-start;
+gap:15px;
+padding:20px 0;
+}
+.cart-photo{
+width:85px;
+height:85px;
+object-fit:contain;
+background:white;
+border-radius:7px;
+flex-shrink:0;
+}
+.cart-details{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere;
+}
+.cart-controls{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin-top:12px;
+}
+.cart-price{
+color:#e32636;
+font-weight:bold;
+margin-top:10px;
+}
+#closeCart{
+background:#333;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:6px;
+cursor:pointer;
+margin-bottom:25px;
+}
+</style>
 
+<script>
+const cartButton=document.createElement("button");
+cartButton.id="cartButton";
+cartButton.textContent="🛒 Coș (0)";
+cartButton.onclick=openCart;
+document.body.appendChild(cartButton);
+
+const closeButton=document.createElement("button");
+closeButton.id="closeCart";
+closeButton.textContent="← Continuă cumpărăturile";
+closeButton.onclick=closeCart;
+
+document.getElementById("cos").prepend(closeButton);
+
+function openCart(){
+document.getElementById("cos").classList.add("open");
+document.body.style.overflow="hidden";
+renderCart();
+}
+
+function closeCart(){
+document.getElementById("cos").classList.remove("open");
+document.body.style.overflow="";
+}
+
+document.querySelectorAll('a[href="#cos"]').forEach(a=>{
+a.onclick=function(e){
+e.preventDefault();
+openCart();
+};
+});
+
+function changeQuantity(name,amount){
+const item=cart.find(p=>p.name===name);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0){
+cart=cart.filter(p=>p.name!==name);
+}
+renderCart();
+}
+
+renderCart=function(){
+const area=document.getElementById("cartItems");
+const total=document.getElementById("cartTotal");
+
+area.innerHTML="";
+let count=0;
+let sum=0;
+let unknownPrice=false;
+
+cart.forEach(p=>{
+const product=products.find(x=>x.name===p.name)||{};
+const price=Number(product.price)||0;
+
+count+=p.quantity;
+sum+=price*p.quantity;
+if(price<=0)unknownPrice=true;
+
+const line=document.createElement("div");
+line.className="cart-item";
+
+if(product.image){
+const img=document.createElement("img");
+img.src=product.image;
+img.className="cart-photo";
+img.alt=p.name;
+line.appendChild(img);
+}else{
+const placeholder=document.createElement("div");
+placeholder.textContent=product.emoji||"📦";
+placeholder.style.fontSize="40px";
+line.appendChild(placeholder);
+}
+
+const details=document.createElement("div");
+details.className="cart-details";
+
+const title=document.createElement("strong");
+title.textContent=p.name;
+details.appendChild(title);
+
+const priceText=document.createElement("div");
+priceText.className="cart-price";
+priceText.textContent=price>0
+?price.toFixed(2)+" lei / buc."
+:"Preț la cerere";
+details.appendChild(priceText);
+
+const controls=document.createElement("div");
+controls.className="cart-controls";
+
+const minus=document.createElement("button");
+minus.textContent="−";
+minus.onclick=()=>changeQuantity(p.name,-1);
+
+const quantity=document.createElement("span");
+quantity.textContent=p.quantity;
+
+const plus=document.createElement("button");
+plus.textContent="+";
+plus.onclick=()=>changeQuantity(p.name,1);
+
+const remove=document.createElement("button");
+remove.textContent="Șterge";
+remove.onclick=()=>removeFromCart(p.name);
+
+controls.append(minus,quantity,plus,remove);
+details.appendChild(controls);
+line.appendChild(details);
+area.appendChild(line);
+});
+
+cartButton.textContent="🛒 Coș ("+count+")";
+
+if(!cart.length){
+area.textContent="Coșul este gol.";
+}
+
+total.textContent="Produse: "+count+
+" | "+(unknownPrice?"Subtotal cunoscut: ":"Total produse: ")+
+sum.toFixed(2)+" lei"+
+(unknownPrice?" + produse cu preț la cerere":"");
+};
+
+renderCart();
+</script>
+  
 </body>
 </html>
 
-Deschide WhatsApp
-WhatsApp: mai mult de 2 miliarde de utilizatori
-          din peste 180 de 
