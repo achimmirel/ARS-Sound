@@ -2,290 +2,1119 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>ARS SOUND - Comenzi</title>
+<title>A.R.S SOUND | Administrare</title>
 
 <style>
 *{box-sizing:border-box}
+:root{
+--bg:#0b0d10;
+--panel:#15181e;
+--border:#2b3039;
+--red:#ed303b;
+--text:#f5f5f5;
+--muted:#a1a8b3;
+--green:#32d583;
+}
 body{
-  margin:0;
-  background:#101010;
-  color:white;
-  font-family:Arial,sans-serif;
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
 }
 header{
-  background:#080808;
-  padding:25px;
-  text-align:center;
-  border-bottom:3px solid #ff3030;
+background:#101216;
+border-bottom:1px solid var(--border);
+padding:22px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:15px;
 }
-h1{color:#ff3030;margin:0}
-.panel{
-  max-width:1400px;
-  margin:25px auto;
-  padding:20px;
-  background:#1c1c1c;
-  border-radius:12px;
+.logo{
+font-size:26px;
+font-weight:900;
+letter-spacing:2px;
 }
-input{
-  width:100%;
-  max-width:450px;
-  padding:14px;
-  background:#292929;
-  color:white;
-  border:1px solid #555;
-  border-radius:6px;
+.logo span{color:var(--red)}
+.subtitle{
+font-size:11px;
+letter-spacing:3px;
+color:var(--muted);
+margin-top:7px;
+}
+main{
+width:94%;
+max-width:1600px;
+margin:30px auto;
+}
+button,input,select{
+font:inherit;
 }
 button{
-  background:#e60000;
-  color:white;
-  padding:14px 20px;
-  border:0;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:bold;
-  margin:5px 0;
+border:0;
+border-radius:9px;
+padding:13px 18px;
+background:var(--red);
+color:white;
+font-weight:700;
+cursor:pointer;
 }
+button:hover{filter:brightness(1.12)}
 button:disabled{
-  opacity:0.5;
-  cursor:wait;
+opacity:.45;
+cursor:not-allowed;
 }
-#message{
-  padding:15px 0;
-  color:#ddd;
+.secondary{
+background:#252a33;
+border:1px solid #373d48;
 }
-#orders{overflow-x:auto}
-table{
-  width:100%;
-  border-collapse:collapse;
+input,select{
+background:#101216;
+color:white;
+border:1px solid var(--border);
+border-radius:9px;
+padding:14px;
+min-width:0;
 }
-th,td{
-  padding:12px;
-  border:1px solid #444;
-  text-align:left;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+input:focus,select:focus{
+outline:1px solid var(--red);
 }
-th{background:#a90000}
-tr:nth-child(even){background:#252525}
+.login{
+max-width:480px;
+margin:60px auto;
+padding:30px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:18px;
+}
+.login input,.login button{
+width:100%;
+margin-top:14px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:16px;
+margin-bottom:28px;
+}
+.stat{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;
+padding:24px;
+}
+.stat label{
+color:var(--muted);
+font-size:13px;
+}
+.stat strong{
+display:block;
+font-size:29px;
+margin-top:12px;
+overflow-wrap:anywhere;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin:20px 0;
+}
+.toolbar input{
+flex:1;
+min-width:180px;
+}
+.orders{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));
+gap:20px;
+}
+.order{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+padding:24px;
+min-width:0;
+}
+.order-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+}
+.order-id{
+font-size:19px;
+font-weight:800;
+}
+.badge{
+background:#3a2c15;
+color:#ffd477;
+border-radius:20px;
+padding:7px 12px;
+font-size:12px;
+font-weight:700;
+}
+.badge.done{
+background:#123a2a;
+color:#62e7a1;
+}
+.badge.cancel{
+background:#421d25;
+color:#ff8790;
+}
+.muted{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+overflow-wrap:anywhere;
+}
+.client{
+font-size:17px;
+font-weight:700;
+margin-top:20px;
+overflow-wrap:anywhere;
+}
+.price{
+font-size:32px;
+font-weight:900;
+margin:18px 0 5px;
+}
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+padding-top:18px;
+border-top:1px solid var(--border);
+}
+.actions button{flex:1}
+.details{
+margin-top:18px;
+}
+.product{
+background:#101216;
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px;
+margin-top:12px;
+}
+.product-top{
+display:flex;
+gap:16px;
+align-items:flex-start;
+}
+.product-info{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere;
+}
+.product-image{
+width:110px;
+height:110px;
+object-fit:contain;
+background:white;
+border-radius:10px;
+cursor:zoom-in;
+}
+.placeholder{
+width:110px;
+height:110px;
+flex-shrink:0;
+background:#252a33;
+border-radius:10px;
+display:grid;
+place-items:center;
+color:var(--muted);
+font-size:12px;
+}
+.product-name{
+font-size:16px;
+font-weight:700;
+margin-bottom:8px;
+}
+.product-price{
+font-size:21px;
+font-weight:800;
+color:var(--green);
+margin-top:10px;
+}
+.fields{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin-top:15px;
+}
+.field{
+background:#1b1f26;
+padding:12px;
+border-radius:8px;
+overflow-wrap:anywhere;
+}
+.field label{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-bottom:7px;
+}
+.field strong{
+font-size:14px;
+}
+.message{
+padding:14px 0;
+color:var(--muted);
+overflow-wrap:anywhere;
+}
+.error{color:#ff8189}
+.empty{
+padding:30px;
+text-align:center;
+color:var(--muted);
+}
+dialog{
+width:min(92%,700px);
+max-height:90vh;
+background:var(--panel);
+color:white;
+border:1px solid var(--border);
+border-radius:16px;
+padding:24px;
+}
+dialog::backdrop{
+background:rgba(0,0,0,.85);
+}
+dialog img{
+width:100%;
+max-height:70vh;
+object-fit:contain;
+background:white;
+border-radius:10px;
+}
+.dialog-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:17px}
+.stat strong{font-size:23px}
+}
+@media(max-width:480px){
+main{width:94%;margin-top:18px}
+.order{padding:16px}
+.product{padding:12px}
+.product-image,.placeholder{
+width:80px;height:80px
+}
+.product-top{gap:10px}
+.price{font-size:27px}
+.fields{gap:8px}
+.toolbar select{width:100%}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>A.R.S SOUND</h1>
-  <p>PANOU GESTIONARE COMENZI</p>
+<div>
+<div class="logo"><span>A.R.S</span> SOUND</div>
+<div class="subtitle">ADMINISTRARE MAGAZIN</div>
+</div>
+<button id="logout" class="secondary" hidden>
+Deconectare
+</button>
 </header>
 
-<div class="panel">
+<main>
 
-  <h2>Acces administrator</h2>
+<section id="login" class="login">
+<h2>Acces administrator</h2>
+<p class="muted">
+Introdu cheia de administrare pentru a accesa comenzile.
+</p>
+<form id="loginForm">
+<input id="key" type="password"
+placeholder="Cheie administrator"
+autocomplete="off" required>
+<button id="loginButton" type="submit">
+Autentificare
+</button>
+</form>
+<div id="loginMessage" class="message"></div>
+</section>
 
-  <form id="loginForm">
-    <input
-      id="key"
-      type="password"
-      placeholder="Introdu cheia ADMIN_KEY"
-      autocomplete="off"
-      required
-    >
-    <button id="loadButton" type="submit">
-      AFISEAZA / ACTUALIZEAZA COMENZI
-    </button>
-    <button type="button" id="logoutButton">
-      DECONECTARE
-    </button>
-  </form>
+<section id="dashboard" hidden>
 
-  <div id="message" role="status"></div>
-  <div id="orders"></div>
+<h1>Panou de control</h1>
+<p class="muted">
+Gestionarea comenzilor A.R.S SOUND
+</p>
 
+<div class="stats">
+<div class="stat">
+<label>Total comenzi</label>
+<strong id="totalOrders">0</strong>
 </div>
 
+<div class="stat">
+<label>Valoare comenzi active</label>
+<strong id="totalSales" class="green">0 lei</strong>
+</div>
+
+<div class="stat">
+<label>Comenzi noi</label>
+<strong id="newOrders" class="red">0</strong>
+</div>
+
+<div class="stat">
+<label>Comenzi finalizate</label>
+<strong id="doneOrders">0</strong>
+</div>
+</div>
+
+<h2>Gestionare comenzi</h2>
+
+<div class="toolbar">
+<input id="search" type="search"
+placeholder="Caută client, telefon, ID...">
+
+<select id="statusFilter">
+<option value="">Toate statusurile</option>
+</select>
+
+<button id="refresh">Actualizează</button>
+<button id="export" class="secondary">
+Export CSV
+</button>
+</div>
+
+<div id="message" class="message"></div>
+<div id="orders" class="orders"></div>
+
+</section>
+
+</main>
+
+<dialog id="modal">
+<div class="dialog-head">
+<strong id="modalTitle">Detalii</strong>
+<button id="closeModal" class="secondary">
+Închide
+</button>
+</div>
+<div id="modalBody"></div>
+</dialog>
+
 <script>
+"use strict";
 
-const API =
-"https://ars-product-importer.achimmirelalex.workers.dev/orders";
+const BASE =
+"https://ars-product-importer.achimmirelalex.workers.dev";
 
-const keyInput = document.getElementById("key");
-const message = document.getElementById("message");
-const ordersArea = document.getElementById("orders");
-const loadButton = document.getElementById("loadButton");
+const API = BASE + "/orders";
 
-let controller = null;
+const $ = id => document.getElementById(id);
 
-async function loadOrders(){
+let adminKey = "";
+let allOrders = [];
+let catalog = [];
+let catalogPromise = null;
+let session = 0;
 
-  const key = keyInput.value.trim();
-
-  if(!key){
-    message.textContent = "Introdu cheia de administrare.";
-    return;
-  }
-
-  if(controller) controller.abort();
-
-  const current = new AbortController();
-  controller = current;
-
-  ordersArea.replaceChildren();
-  message.textContent = "Se incarca comenzile...";
-  loadButton.disabled = true;
-
-  try{
-
-    const response = await fetch(API,{
-      method:"GET",
-      headers:{
-        "Authorization":"Bearer " + key
-      },
-      cache:"no-store",
-      signal:current.signal
-    });
-
-    if(controller !== current) return;
-
-    if(response.status === 401 ||
-       response.status === 403){
-      throw new Error("Acces interzis. Verifica cheia ADMIN_KEY.");
-    }
-
-    if(!response.ok){
-      throw new Error("Eroare server: " + response.status);
-    }
-
-    const data = await response.json();
-
-    if(controller !== current) return;
-
-    const orders = Array.isArray(data)
-      ? data
-      : data.orders ?? data.results;
-
-    if(!Array.isArray(orders)){
-      throw new Error("Formatul comenzilor este incorect.");
-    }
-
-    if(orders.length === 0){
-      message.textContent = "Nu exista comenzi.";
-      return;
-    }
-
-    const columns = [...new Set(
-      orders.flatMap(order => Object.keys(order))
-    )];
-
-    const table = document.createElement("table");
-    const header = table.createTHead().insertRow();
-
-    columns.forEach(column => {
-      const th = document.createElement("th");
-      th.textContent = column;
-      header.appendChild(th);
-    });
-
-    const tbody = table.createTBody();
-
-    orders.forEach(order => {
-
-      const row = tbody.insertRow();
-
-      columns.forEach(column => {
-
-        const value = order[column];
-
-        row.insertCell().textContent =
-          value == null ? "" :
-          typeof value === "object"
-          ? JSON.stringify(value)
-          : String(value);
-
-      });
-const cell = row.insertCell();
-const btn = document.createElement("button");
-btn.type = "button";
-btn.textContent = "Vezi produsele";
-cell.appendChild(btn);
-
-btn.onclick = async () => {
-  btn.disabled = true;
-
-  try {
-    const url = new URL("/admin-order-items", API);
-    url.searchParams.set("id", order.id);
-
-    const res = await fetch(url, {
-      method: "GET",
-      headers: {
-        Authorization: "Bearer " + keyInput.value.trim()
-      },
-      cache: "no-store"
-    });
-
-    if (!res.ok) {
-      throw new Error("Eroare API: " + res.status);
-    }
-
-    const items = await res.json();
-
-    if (!btn.isConnected) return;
-
-    alert(items.length
-      ? JSON.stringify(items, null, 2)
-      : "Nu exista produse in aceasta comanda.");
-
-  } catch (error) {
-    if (btn.isConnected) alert(error.message);
-  } finally {
-    btn.disabled = false;
-  }
-};
-    });
-
-    ordersArea.appendChild(table);
-
-    message.textContent =
-      "Comenzi afisate: " + orders.length;
-
-  }catch(error){
-
-    if(controller === current){
-      message.textContent = error.message;
-    }
-
-  }finally{
-
-    if(controller === current){
-      loadButton.disabled = false;
-      controller = null;
-    }
-
-  }
-
+function pick(obj,...keys){
+for(const key of keys){
+const value = obj?.[key];
+if(value !== null &&
+value !== undefined &&
+value !== ""){
+return value;
+}
+}
+return null;
 }
 
-document.getElementById("loginForm")
-.addEventListener("submit",function(event){
-  event.preventDefault();
-  loadOrders();
+function number(value){
+if(value === null ||
+value === undefined ||
+value === "") return null;
+const n = Number(value);
+return Number.isFinite(n) ? n : null;
+}
+
+function money(value){
+const n = number(value);
+return n === null
+? "Neînregistrat"
+: new Intl.NumberFormat("ro-RO",{
+style:"currency",
+currency:"RON"
+}).format(n);
+}
+
+function element(tag,cls,text){
+const node = document.createElement(tag);
+if(cls) node.className = cls;
+if(text !== undefined && text !== null){
+node.textContent = String(text);
+}
+return node;
+}
+
+function add(parent,tag,cls,text){
+const node = element(tag,cls,text);
+parent.appendChild(node);
+return node;
+}
+
+function button(parent,text,fn,secondary=false){
+const b = add(parent,"button",
+secondary ? "secondary" : "",text);
+b.type = "button";
+b.addEventListener("click",fn);
+return b;
+}
+
+function field(parent,label,value){
+const box = add(parent,"div","field");
+add(box,"label","",label);
+add(box,"strong","",value ?? "—");
+}
+
+function statusOf(o){
+return String(pick(o,"status","order_status")
+?? "new").toLowerCase().trim();
+}
+
+function statusLabel(s){
+const names = {
+new:"Nouă",
+nou:"Nouă",
+pending:"În așteptare",
+confirmed:"Confirmată",
+processing:"În procesare",
+shipped:"Expediată",
+delivered:"Livrată",
+completed:"Finalizată",
+cancelled:"Anulată",
+canceled:"Anulată",
+anulata:"Anulată"
+};
+return names[s] || s;
+}
+
+function isDone(s){
+return ["delivered","completed","finalizata",
+"livrata","finalizată","livrată"].includes(s);
+}
+
+function isCancelled(s){
+return ["cancelled","canceled","anulata",
+"anulată"].includes(s);
+}
+
+function orderTotal(o){
+return number(pick(o,"total","total_price",
+"total_amount","grand_total","amount"));
+}
+
+function customer(o){
+return pick(o,"customer_name","name",
+"full_name","client_name","customer") ?? "Client";
+}
+
+function dateText(value){
+if(!value) return "Dată indisponibilă";
+const d = new Date(value);
+return Number.isNaN(d.getTime())
+? String(value)
+: d.toLocaleString("ro-RO");
+}
+
+async function request(path,key=adminKey){
+const response = await fetch(BASE+path,{
+method:"GET",
+headers:{
+Authorization:"Bearer "+key
+},
+cache:"no-store"
 });
 
-document.getElementById("logoutButton")
-.addEventListener("click",function(){
+if(!response.ok){
+throw new Error("Eroare server: "+response.status);
+}
+return response.json();
+}
 
-  if(controller) controller.abort();
+function arrayFrom(data){
+if(Array.isArray(data)) return data;
+for(const key of ["results","orders","products","items","data"]){
+if(Array.isArray(data?.[key])) return data[key];
+}
+throw new Error("Format de date necunoscut.");
+}
 
-  controller = null;
-  keyInput.value = "";
-  ordersArea.replaceChildren();
-  loadButton.disabled = false;
-  message.textContent = "Te-ai deconectat.";
+async function loadOrders(){
+const currentSession = session;
+$("refresh").disabled = true;
+$("message").textContent = "Se încarcă comenzile...";
 
+try{
+const data = await request("/orders");
+if(currentSession !== session) return;
+
+allOrders = arrayFrom(data);
+
+allOrders.sort((a,b)=>
+(Number(b.id)||0)-(Number(a.id)||0));
+
+updateStats();
+updateFilters();
+renderOrders();
+
+$("message").className = "message";
+$("message").textContent =
+"Actualizat la "+new Date().toLocaleTimeString("ro-RO");
+
+}catch(error){
+if(currentSession !== session) return;
+$("message").className = "message error";
+$("message").textContent = error.message;
+throw error;
+}finally{
+$("refresh").disabled = false;
+}
+}
+
+function updateStats(){
+$("totalOrders").textContent = allOrders.length;
+
+const active = allOrders.filter(
+o=>!isCancelled(statusOf(o)));
+
+const totals = active.map(orderTotal);
+$("totalSales").textContent =
+totals.some(v=>v===null)
+? "Date incomplete"
+: money(totals.reduce((sum,v)=>sum+v,0));
+
+$("newOrders").textContent = allOrders.filter(
+o=>["new","nou","pending","noua","nouă"]
+.includes(statusOf(o))).length;
+
+$("doneOrders").textContent = allOrders.filter(
+o=>isDone(statusOf(o))).length;
+}
+
+function updateFilters(){
+const select = $("statusFilter");
+const previous = select.value;
+
+select.replaceChildren();
+const first = add(select,"option","",
+"Toate statusurile");
+first.value = "";
+
+const statuses = [...new Set(
+allOrders.map(statusOf))];
+
+for(const s of statuses){
+const option = add(select,"option","",statusLabel(s));
+option.value = s;
+}
+
+if(statuses.includes(previous)){
+select.value = previous;
+}
+}
+
+function renderOrders(){
+const search = $("search").value
+.toLowerCase().trim();
+
+const filter = $("statusFilter").value;
+const area = $("orders");
+
+area.replaceChildren();
+
+const visible = allOrders.filter(o=>{
+const matchesStatus =
+!filter || statusOf(o)===filter;
+
+const matchesSearch =
+!search || JSON.stringify(o)
+.toLowerCase().includes(search);
+
+return matchesStatus && matchesSearch;
+});
+
+if(!visible.length){
+add(area,"div","empty",
+"Nu există comenzi pentru această căutare.");
+return;
+}
+
+for(const order of visible){
+renderOrder(area,order);
+}
+}
+
+function renderOrder(area,o){
+const card = add(area,"article","order");
+const head = add(card,"div","order-head");
+
+add(head,"div","order-id",
+"Comanda #"+o.id);
+
+const status = statusOf(o);
+add(head,"span",
+"badge"+(isDone(status)?" done":
+isCancelled(status)?" cancel":""),
+statusLabel(status));
+
+add(card,"div","muted",
+dateText(pick(o,"created_at","date","created")));
+
+add(card,"div","client",customer(o));
+
+add(card,"div","muted",
+pick(o,"phone","customer_phone","telephone")
+?? "Telefon indisponibil");
+
+add(card,"div","muted",
+pick(o,"city","locality","customer_city")
+?? "");
+
+add(card,"div","price",money(orderTotal(o)));
+
+add(card,"div","muted",
+"Plată: "+(pick(o,"payment_method","payment")
+?? "Neînregistrată"));
+
+const actions = add(card,"div","actions");
+
+button(actions,"Detalii client",
+()=>showCustomer(o),true);
+
+const details = add(card,"div","details");
+details.hidden = true;
+
+let loaded = false;
+let loading = false;
+
+const productsButton = button(actions,
+"Vezi produsele",async()=>{
+
+if(loading) return;
+
+if(!details.hidden){
+details.hidden = true;
+productsButton.textContent = "Vezi produsele";
+return;
+}
+
+details.hidden = false;
+productsButton.textContent = "Ascunde produsele";
+
+if(loaded) return;
+
+loading = true;
+productsButton.disabled = true;
+
+details.replaceChildren();
+add(details,"div","message",
+"Se încarcă produsele...");
+
+try{
+const currentSession = session;
+
+const data = await request(
+"/admin-order-items?id="+
+encodeURIComponent(o.id));
+
+const items = arrayFrom(data);
+
+await loadCatalog();
+
+if(currentSession !== session ||
+!details.isConnected) return;
+
+details.replaceChildren();
+
+if(!items.length){
+add(details,"div","empty",
+"Comanda nu conține produse.");
+}else{
+renderProducts(details,items);
+}
+
+loaded = true;
+
+}catch(error){
+details.replaceChildren();
+add(details,"div","message error",
+error.message);
+details.hidden = true;
+productsButton.textContent = "Reîncearcă produsele";
+}finally{
+loading = false;
+productsButton.disabled = false;
+}
+});
+}
+
+function showCustomer(o){
+$("modalTitle").textContent =
+"Client · Comanda #"+o.id;
+
+const body = $("modalBody");
+body.replaceChildren();
+
+const fields = add(body,"div","fields");
+
+field(fields,"Nume",customer(o));
+field(fields,"Telefon",
+pick(o,"phone","customer_phone","telephone"));
+field(fields,"Email",
+pick(o,"email","customer_email"));
+field(fields,"Localitate",
+pick(o,"city","locality","customer_city"));
+field(fields,"Județ",
+pick(o,"county","region","state"));
+field(fields,"Adresă",
+pick(o,"address","shipping_address",
+"customer_address"));
+field(fields,"Cod poștal",
+pick(o,"postal_code","zip"));
+field(fields,"Firmă",
+pick(o,"company","company_name"));
+field(fields,"CUI",
+pick(o,"cui","tax_id"));
+field(fields,"Observații",
+pick(o,"notes","comment","observations"));
+
+$("modal").showModal();
+}
+
+async function loadCatalog(){
+if(catalogPromise) return catalogPromise;
+
+const currentSession = session;
+
+catalogPromise = (async()=>{
+try{
+const controller = new AbortController();
+const timeout = setTimeout(
+()=>controller.abort(),5000);
+
+try{
+const response = await fetch(
+BASE+"/products",{
+cache:"no-store",
+signal:controller.signal
+});
+
+if(!response.ok) return;
+
+const data = arrayFrom(await response.json());
+
+if(currentSession === session){
+catalog = data;
+}
+}finally{
+clearTimeout(timeout);
+}
+}catch{
+/* Comenzile rămân accesibile și fără catalog. */
+}
+})();
+
+return catalogPromise;
+}
+
+function catalogProduct(item){
+const id = pick(item,"product_id");
+const sku = pick(item,"sku","product_code","code");
+
+return catalog.find(p=>{
+const pid = pick(p,"id","product_id");
+const psku = pick(p,"sku","product_code","code");
+
+return (id!==null && pid!==null &&
+String(id)===String(pid))
+||
+(sku!==null && psku!==null &&
+String(sku)===String(psku));
+}) || {};
+}
+
+function safeImage(value){
+if(Array.isArray(value)) value = value[0];
+
+if(value && typeof value==="object"){
+value = value.url || value.src;
+}
+
+if(typeof value!=="string" || !value.trim()){
+return null;
+}
+
+try{
+const url = new URL(value,location.origin);
+return url.protocol==="https:" ? url.href : null;
+}catch{
+return null;
+}
+}
+
+function imageOf(item,p){
+return safeImage(
+pick(item,"image_url","image","photo_url",
+"product_image","thumbnail","images")
+??
+pick(p,"image_url","image","photo_url",
+"product_image","thumbnail","images"));
+}
+
+function showImage(url,name){
+$("modalTitle").textContent = name;
+const body = $("modalBody");
+body.replaceChildren();
+
+const img = add(body,"img");
+img.src = url;
+img.alt = name;
+img.referrerPolicy = "no-referrer";
+
+$("modal").showModal();
+}
+
+function renderProducts(area,items){
+add(area,"h3","","Produse comandate");
+
+let grossProfit = 0;
+let completeProfit = true;
+
+for(const item of items){
+
+const p = catalogProduct(item);
+
+const name = pick(item,"product_name",
+"name","title")
+?? pick(p,"name","title")
+?? "Produs";
+
+const qty = number(pick(item,
+"quantity","qty"));
+
+const sale = number(pick(item,
+"unit_price","sale_price","price",
+"selling_price"));
+
+const purchase = number(pick(item,
+"purchase_price","cost_price"));
+
+const profit =
+sale!==null && purchase!==null && qty!==null
+? (sale-purchase)*qty : null;
+
+if(profit===null){
+completeProfit = false;
+}else{
+grossProfit += profit;
+}
+
+const product = add(area,"div","product");
+const top = add(product,"div","product-top");
+
+const image = imageOf(item,p);
+
+if(image){
+const img = add(top,"img","product-image");
+img.src = image;
+img.alt = name;
+img.loading = "lazy";
+img.referrerPolicy = "no-referrer";
+
+img.onclick = ()=>showImage(image,name);
+
+img.onerror = ()=>{
+img.replaceWith(
+element("div","placeholder","Fără imagine"));
+};
+}else{
+add(top,"div","placeholder","Fără imagine");
+}
+
+const info = add(top,"div","product-info");
+
+add(info,"div","product-name",name);
+
+add(info,"div","muted",
+"Cod: "+(pick(item,"sku","product_code","code")
+?? pick(p,"sku","product_code","code")
+?? "—"));
+
+add(info,"div","muted",
+"Cantitate: "+(qty ?? "—")+" buc.");
+
+add(info,"div","product-price",
+money(sale));
+
+const fields = add(product,"div","fields");
+
+field(fields,"Furnizor",
+pick(item,"supplier_name")
+?? "Neasociat");
+
+field(fields,"Achiziție / buc.",
+money(purchase));
+
+field(fields,"Vânzare / buc.",
+money(sale));
+
+field(fields,"Total produs",
+sale!==null && qty!==null
+? money(sale*qty) : "Neînregistrat");
+
+field(fields,"Diferență comercială",
+profit!==null ? money(profit)
+: "Date incomplete");
+
+field(fields,"Livrare furnizor",
+pick(item,"supplier_delivery")
+?? "Neînregistrată");
+
+field(fields,"Disponibilitate actuală",
+pick(p,"availability","stock_status","stock")
+?? "Necunoscută");
+}
+
+const summary = add(area,"div","product");
+
+add(summary,"div","muted",
+"Diferență comercială totală");
+
+add(summary,"div","product-price",
+completeProfit ? money(grossProfit)
+: "Date incomplete");
+
+add(summary,"div","muted",
+"Vânzare minus achiziție. Nu reprezintă profit net contabil.");
+}
+
+function exportCSV(){
+if(!allOrders.length) return;
+
+const columns = [...new Set(
+allOrders.flatMap(o=>Object.keys(o)))];
+
+function escapeCSV(value){
+let s = value===null || value===undefined
+? "" : typeof value==="object"
+? JSON.stringify(value) : String(value);
+
+if(/^[\s]*[=+\-@]/.test(s)){
+s = "'"+s;
+}
+
+return '"'+s.replace(/"/g,'""')+'"';
+}
+
+const rows = [
+columns.map(escapeCSV).join(";"),
+...allOrders.map(o=>
+columns.map(k=>escapeCSV(o[k])).join(";"))
+];
+
+const blob = new Blob(
+["\uFEFF"+rows.join("\r\n")],
+{type:"text/csv;charset=utf-8"});
+
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "ARS-SOUND-comenzi.csv";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+$("loginForm").addEventListener(
+"submit",async event=>{
+
+event.preventDefault();
+
+const key = $("key").value.trim();
+if(!key) return;
+
+$("loginButton").disabled = true;
+$("loginMessage").textContent =
+"Se verifică accesul...";
+
+adminKey = key;
+session++;
+
+try{
+await loadOrders();
+
+$("key").value = "";
+$("login").hidden = true;
+$("dashboard").hidden = false;
+$("logout").hidden = false;
+$("loginMessage").textContent = "";
+
+}catch(error){
+adminKey = "";
+$("loginMessage").className = "message error";
+$("loginMessage").textContent =
+"Autentificare nereușită: "+error.message;
+}finally{
+$("loginButton").disabled = false;
+}
+});
+
+$("logout").onclick = ()=>{
+session++;
+adminKey = "";
+allOrders = [];
+catalog = [];
+catalogPromise = null;
+
+$("orders").replaceChildren();
+$("modalBody").replaceChildren();
+
+if($("modal").open) $("modal").close();
+
+$("dashboard").hidden = true;
+$("logout").hidden = true;
+$("login").hidden = false;
+$("key").value = "";
+$("search").value = "";
+$("loginMessage").textContent = "";
+};
+
+$("refresh").onclick = ()=>{
+catalogPromise = null;
+loadOrders().catch(()=>{});
+};
+
+$("search").oninput = renderOrders;
+$("statusFilter").onchange = renderOrders;
+$("export").onclick = exportCSV;
+$("closeModal").onclick = ()=>$("modal").close();
+
+$("modal").addEventListener("close",()=>{
+$("modalBody").replaceChildren();
 });
 
 </script>
-
 </body>
 </html>
