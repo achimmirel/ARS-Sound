@@ -1114,7 +1114,238 @@ $("closeModal").onclick = ()=>$("modal").close();
 $("modal").addEventListener("close",()=>{
 $("modalBody").replaceChildren();
 });
+(() => {
+  const panel = document.createElement("section");
 
+  panel.style.cssText = `
+    background:#20242d;
+    border:1px solid #383e4a;
+    border-radius:14px;
+    padding:24px;
+    margin:24px 0;
+    color:#fff;
+  `;
+
+  panel.innerHTML = `
+    <h2 style="margin:0 0 8px">
+      Adaos comercial
+    </h2>
+
+    <p style="color:#aab2c0">
+      Configurarea preturilor A.R.S SOUND
+    </p>
+
+    <div style="display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;margin-top:20px">
+
+      <div>
+        <label>Adaos general (%)</label>
+        <input id="arsMarkup" type="number"
+          min="0" max="500" step="0.01"
+          placeholder="Nesetat"
+          style="width:100%;padding:12px;
+          margin-top:8px;background:#151820;
+          color:white;border:1px solid #444;
+          border-radius:8px">
+      </div>
+
+      <div>
+        <label>Pret achizitie - simulator (RON)</label>
+        <input id="arsCost" type="number"
+          min="0" step="0.01" value="500"
+          style="width:100%;padding:12px;
+          margin-top:8px;background:#151820;
+          color:white;border:1px solid #444;
+          border-radius:8px">
+      </div>
+
+      <div>
+        <label>Pret vanzare estimat</label>
+        <h2 id="arsSale" style="color:#39dc98">
+          -
+        </h2>
+        <p id="arsMargin"></p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;
+      flex-wrap:wrap;margin-top:20px">
+
+      <button id="arsLoad" type="button"
+        style="padding:12px 20px;
+        background:#414958;color:white;
+        border:0;border-radius:8px;
+        cursor:pointer">
+        Incarca setarile
+      </button>
+
+      <button id="arsSave" type="button"
+        disabled
+        style="padding:12px 20px;
+        background:#ed334d;color:white;
+        border:0;border-radius:8px;
+        cursor:pointer">
+        Salveaza adaosul
+      </button>
+
+    </div>
+
+    <p id="arsMessage" role="status"
+      style="margin-top:15px"></p>
+
+    <small style="color:#aab2c0">
+      Simulator pe aceeasi baza de TVA.
+      Salvarea nu modifica preturile existente.
+    </small>
+  `;
+
+  $("dashboard").prepend(panel);
+
+  const markup = $("arsMarkup");
+  const cost = $("arsCost");
+  const message = $("arsMessage");
+  const save = $("arsSave");
+
+  const endpoint =
+    "https://ars-product-importer.achimmirelalex.workers.dev/admin-settings";
+
+  const money = n =>
+    n.toLocaleString("ro-RO", {
+      style:"currency",
+      currency:"RON"
+    });
+
+  function simulate() {
+    const m = Number(markup.value);
+    const c = Number(cost.value);
+
+    if (
+      markup.value === "" ||
+      cost.value === "" ||
+      !Number.isFinite(m) ||
+      !Number.isFinite(c) ||
+      m < 0 || m > 500 || c < 0
+    ) {
+      $("arsSale").textContent = "-";
+      $("arsMargin").textContent = "";
+      return;
+    }
+
+    $("arsSale").textContent =
+      money(c * (1 + m / 100));
+
+    $("arsMargin").textContent =
+      "Diferenta comerciala: " +
+      money(c * m / 100);
+  }
+
+  markup.addEventListener("input", simulate);
+  cost.addEventListener("input", simulate);
+
+  async function settingsRequest(method, body) {
+    if (!adminKey) {
+      throw new Error("Autentificare necesara");
+    }
+
+    const res = await fetch(endpoint, {
+      method,
+      cache:"no-store",
+      headers:{
+        "Authorization":"Bearer " + adminKey,
+        "Content-Type":"application/json"
+      },
+      ...(body ? {
+        body:JSON.stringify(body)
+      } : {})
+    });
+
+    if (!res.ok) {
+      throw new Error("Eroare API: " + res.status);
+    }
+
+    return await res.json();
+  }
+
+  $("arsLoad").onclick = async () => {
+    const currentSession = session;
+    save.disabled = true;
+
+    try {
+      const data = await settingsRequest("GET");
+
+      if (currentSession !== session) return;
+
+      markup.value = data.general_markup ?? "";
+      simulate();
+
+      message.textContent =
+        "Setarile au fost incarcate.";
+
+      message.style.color = "#39dc98";
+      save.disabled = false;
+
+    } catch (error) {
+      if (currentSession !== session) return;
+
+      message.textContent = error.message;
+      message.style.color = "#ff5268";
+    }
+  };
+
+  save.onclick = async () => {
+    const currentSession = session;
+    const value = Number(markup.value);
+
+    if (
+      markup.value === "" ||
+      !Number.isFinite(value) ||
+      value < 0 || value > 500
+    ) {
+      message.textContent =
+        "Introdu un procent valid.";
+      return;
+    }
+
+    save.disabled = true;
+
+    try {
+      const data = await settingsRequest("POST", {
+        general_markup:value
+      });
+
+      if (currentSession !== session) return;
+
+      if (data.success !== true) {
+        throw new Error("Salvare neconfirmata");
+      }
+
+      message.textContent =
+        "Adaos salvat: " + value + "%";
+
+      message.style.color = "#39dc98";
+
+    } catch (error) {
+      if (currentSession !== session) return;
+
+      message.textContent = error.message;
+      message.style.color = "#ff5268";
+
+    } finally {
+      if (currentSession === session) {
+        save.disabled = false;
+      }
+    }
+  };
+
+  $("logout").addEventListener("click", () => {
+    markup.value = "";
+    cost.value = "500";
+    message.textContent = "";
+    save.disabled = true;
+    simulate();
+  });
+})();
 </script>
 </body>
 </html>
