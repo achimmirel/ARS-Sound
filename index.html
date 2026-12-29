@@ -841,8 +841,7 @@ margin-bottom:20px;
 <p>Stocul și transportul se confirmă ulterior.</p>
 <p>Formular în regim de testare.</p>
 
-<div id="arsTurnstile"></div>
-
+<div id="arsTurnstile"></div> 
 <p id="arsCheckoutMessage" style="margin-top:12px"></p>
 
 <button type="submit" id="arsSubmitOrder">
@@ -855,9 +854,7 @@ TRIMITE COMANDA DE TEST
 
 </form>
 </dialog>
-
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script
 <script>
 let arsWidgetId = null;
 
@@ -868,20 +865,22 @@ alert("Coșul este gol!");
 return;
 }
 
-if(!window.turnstile){
-alert("Verificarea de securitate se încarcă. Încearcă din nou.");
-return;
+if (!window.turnstile) {
+  alert("Verificarea de securitate se încarcă. Încearcă din nou.");
+  return;
 }
+
 
 document.getElementById("arsCheckout").showModal();
-
-if(arsWidgetId === null){
-arsWidgetId = turnstile.render("#arsTurnstile",{
-sitekey:"0x4AAAAAAHH1evow-2P7wuJr"
-});
-}else{
-turnstile.reset(arsWidgetId);
+if (arsWidgetId === null) {
+  arsWidgetId = turnstile.render("#arsTurnstile", {
+    sitekey: "0x4AAAAAAHH1evow-2P7wuJr"
+  });
+} else {
+  turnstile.reset(arsWidgetId);
 }
+
+
 }
 
 document.getElementById("arsCheckoutForm").addEventListener("submit",async function(e){
@@ -891,12 +890,16 @@ e.preventDefault();
 const msg = document.getElementById("arsCheckoutMessage");
 const btn = document.getElementById("arsSubmitOrder");
 
-const token = turnstile.getResponse(arsWidgetId);
+const token = arsWidgetId !== null && window.turnstile
+  ? turnstile.getResponse(arsWidgetId)
+  : "";
 
-if(!token){
-msg.textContent = "Finalizează verificarea de securitate.";
-return;
+if (!token) {
+  msg.textContent = "Așteaptă verificarea de securitate.";
+  return;
 }
+
+
 
 const items = cart.map(p=>{
 const product = products.find(x=>x.name===p.name);
@@ -920,7 +923,7 @@ return;
 const data = Object.fromEntries(new FormData(this));
 
 data.items = items;
-data.turnstile_token = token;
+data.turnstile_token = token;  
 data.payment_method = "Ramburs";
 
 btn.disabled = true;
@@ -955,7 +958,9 @@ this.reset();
 msg.textContent = error.message;
 }finally{
 btn.disabled = false;
-turnstile.reset(arsWidgetId);
+if (arsWidgetId !== null && window.turnstile) {
+    turnstile.reset(arsWidgetId);
+}  
 }
 
 });
