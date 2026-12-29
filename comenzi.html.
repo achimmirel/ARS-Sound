@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ARS SOUND - Comenzi</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101010;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#080808;
+  padding:25px;
+  text-align:center;
+  border-bottom:3px solid #ff3030;
+}
+h1{color:#ff3030;margin:0}
+.panel{
+  max-width:1400px;
+  margin:25px auto;
+  padding:20px;
+  background:#1c1c1c;
+  border-radius:12px;
+}
+input{
+  width:100%;
+  max-width:450px;
+  padding:14px;
+  background:#292929;
+  color:white;
+  border:1px solid #555;
+  border-radius:6px;
+}
+button{
+  background:#e60000;
+  color:white;
+  padding:14px 20px;
+  border:0;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:5px 0;
+}
+button:disabled{
+  opacity:0.5;
+  cursor:wait;
+}
+#message{
+  padding:15px 0;
+  color:#ddd;
+}
+#orders{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  padding:12px;
+  border:1px solid #444;
+  text-align:left;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+th{background:#a90000}
+tr:nth-child(even){background:#252525}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>A.R.S SOUND</h1>
+  <p>PANOU GESTIONARE COMENZI</p>
+</header>
+
+<div class="panel">
+
+  <h2>Acces administrator</h2>
+
+  <form id="loginForm">
+    <input
+      id="key"
+      type="password"
+      placeholder="Introdu cheia ADMIN_KEY"
+      autocomplete="off"
+      required
+    >
+    <button id="loadButton" type="submit">
+      AFISEAZA / ACTUALIZEAZA COMENZI
+    </button>
+    <button type="button" id="logoutButton">
+      DECONECTARE
+    </button>
+  </form>
+
+  <div id="message" role="status"></div>
+  <div id="orders"></div>
+
+</div>
+
+<script>
+
+const API =
+"https://ars-product-importer.achimmirelalex.workers.dev/orders";
+
+const keyInput = document.getElementById("key");
+const message = document.getElementById("message");
+const ordersArea = document.getElementById("orders");
+const loadButton = document.getElementById("loadButton");
+
+let controller = null;
+
+async function loadOrders(){
+
+  const key = keyInput.value.trim();
+
+  if(!key){
+    message.textContent = "Introdu cheia de administrare.";
+    return;
+  }
+
+  if(controller) controller.abort();
+
+  const current = new AbortController();
+  controller = current;
+
+  ordersArea.replaceChildren();
+  message.textContent = "Se incarca comenzile...";
+  loadButton.disabled = true;
+
+  try{
+
+    const response = await fetch(API,{
+      method:"GET",
+      headers:{
+        "Authorization":"Bearer " + key
+      },
+      cache:"no-store",
+      signal:current.signal
+    });
+
+    if(controller !== current) return;
+
+    if(response.status === 401 ||
+       response.status === 403){
+      throw new Error("Acces interzis. Verifica cheia ADMIN_KEY.");
+    }
+
+    if(!response.ok){
+      throw new Error("Eroare server: " + response.status);
+    }
+
+    const data = await response.json();
+
+    if(controller !== current) return;
+
+    const orders = Array.isArray(data)
+      ? data
+      : data.orders ?? data.results;
+
+    if(!Array.isArray(orders)){
+      throw new Error("Formatul comenzilor este incorect.");
+    }
+
+    if(orders.length === 0){
+      message.textContent = "Nu exista comenzi.";
+      return;
+    }
+
+    const columns = [...new Set(
+      orders.flatMap(order => Object.keys(order))
+    )];
+
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+
+    columns.forEach(column => {
+      const th = document.createElement("th");
+      th.textContent = column;
+      header.appendChild(th);
+    });
+
+    const tbody = table.createTBody();
+
+    orders.forEach(order => {
+
+      const row = tbody.insertRow();
+
+      columns.forEach(column => {
+
+        const value = order[column];
+
+        row.insertCell().textContent =
+          value == null ? "" :
+          typeof value === "object"
+          ? JSON.stringify(value)
+          : String(value);
+
+      });
+
+    });
+
+    ordersArea.appendChild(table);
+
+    message.textContent =
+      "Comenzi afisate: " + orders.length;
+
+  }catch(error){
+
+    if(controller === current){
+      message.textContent = error.message;
+    }
+
+  }finally{
+
+    if(controller === current){
+      loadButton.disabled = false;
+      controller = null;
+    }
+
+  }
+
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(event){
+  event.preventDefault();
+  loadOrders();
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click",function(){
+
+  if(controller) controller.abort();
+
+  controller = null;
+  keyInput.value = "";
+  ordersArea.replaceChildren();
+  loadButton.disabled = false;
+  message.textContent = "Te-ai deconectat.";
+
+});
+
+</script>
+
+</body>
+</html>
