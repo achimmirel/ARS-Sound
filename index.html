@@ -400,7 +400,14 @@ async function loadImportedProducts() {
     if (Array.isArray(imported)) {
       products.push(...imported);
       loadBrands();
-      renderProducts();
+
+const brandParam = new URLSearchParams(window.location.search).get("brand");
+
+if (brandParam) {
+document.getElementById("brandFilter").value = brandParam.toLowerCase();
+}
+
+renderProducts();
     }
   } catch (error) {
     console.error("Eroare import produse:", error);
