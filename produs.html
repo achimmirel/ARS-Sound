@@ -191,7 +191,26 @@ images.push(
 }
 
 images=[...new Set(images.filter(Boolean).map(safeImage).filter(Boolean))];
+const seoData = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": product.name,
+  "description": product.description || product.name,
+  "image": images,
+  "sku": product.code || undefined,
+  "category": product.category || "Car Audio"
+};
 
+let seoScript = document.getElementById("productSEO");
+
+if (!seoScript) {
+  seoScript = document.createElement("script");
+  seoScript.id = "productSEO";
+  seoScript.type = "application/ld+json";
+  document.head.appendChild(seoScript);
+}
+
+seoScript.textContent = JSON.stringify(seoData);
 const main=document.getElementById("mainImage");
 const gallery=document.getElementById("thumbnails");
 gallery.replaceChildren();
