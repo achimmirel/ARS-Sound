@@ -393,9 +393,45 @@ p.name+
 "\nVanzare: "+p.price+" lei"+
 "\nDiferenta bruta: "+profit
 );
+    const editBtn = document.createElement("button");
+editBtn.type = "button";
+editBtn.textContent = "Editeaza produsul";
+editBtn.style.marginTop = "10px";
+editBtn.onclick = () => arsEditProduct(p);
+list.appendChild(editBtn);
 }
 }
+function arsEditProduct(p){
+  arsRun(async()=>{
 
+    const name = prompt("Denumire produs:", p.name);
+    if(name === null) return;
+
+    const price = prompt("Pret vanzare (lei):", p.price);
+    if(price === null) return;
+
+    const stock = prompt("Disponibilitate:", p.stock ?? "");
+    if(stock === null) return;
+
+    const value = Number(price.replace(",", "."));
+
+    if(!name.trim() || !Number.isFinite(value) ||
+       value <= 0 || !stock.trim()){
+      throw new Error("Date invalide!");
+    }
+
+    await arsRequest("/admin/update-product","POST",{
+      id: p.id,
+      name: name.trim(),
+      price: value,
+      stock: stock.trim()
+    });
+
+    await arsLoadProducts();
+
+    alert("Produs modificat cu succes!");
+  });
+}
 function arsAssign(){
 arsRun(async()=>{
 
