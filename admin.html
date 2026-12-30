@@ -501,5 +501,56 @@ await arsLoadOrders();
 });
 }
 </script>
+<div class="panel">
+  <h2>Import produse din Excel</h2>
+
+  <p>Încarcă lista de produse de la furnizor.</p>
+
+  <label>Selectează fișierul Excel</label>
+  <input type="file" id="excelFile"
+    accept=".xlsx,.xls">
+
+  <button type="button" id="excelImportBtn" disabled>
+    IMPORTĂ TOATE PRODUSELE
+  </button>
+
+  <div id="excelResult"></div>
+</div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+<script>
+document.getElementById("excelFile").addEventListener("change", async function () {
+  const result = document.getElementById("excelResult");
+  const file = this.files[0];
+
+  if (!file) return;
+
+  try {
+    const buffer = await file.arrayBuffer();
+    const workbook = XLSX.read(buffer);
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sheet);
+
+  const valid = rows.filter(row => {
+  const price = Number(
+    String(row.purchase_price ?? "").replace(",", ".")
+  );
+
+  return String(row.url ?? "").trim() !== "" &&
+    Number.isFinite(price) &&
+    price > 0 &&
+    String(row.brand ?? "").trim() !== "" &&
+    String(row.category ?? "").trim() !== "";
+});
+
+result.textContent =
+  "Produse detectate: " + rows.length +
+  " | Valide: " + valid.length +
+  " | Invalide: " + (rows.length - valid.length);
+  } catch (error) {
+    result.textContent = "Eroare la citirea fisierului Excel.";
+  }
+});
+</script>
 </body>
 </html>
