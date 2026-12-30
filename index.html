@@ -376,14 +376,27 @@ brands.forEach(brand => {
   img.onload = () => button.replaceChildren(img);
   img.onerror = () => img.remove();
 
-  button.onclick = () => {
-    select.value = brand;
-    document.getElementById("categoryFilter").value = "";
-    document.getElementById("search").value = "";
-    renderProducts();
-    document.getElementById("produse").scrollIntoView({behavior:"smooth"});
-  };
+ button.onclick = () => {
+    const pages = {
+        "reiss audio": "/reiss-audio",
+        "soundmax": "/soundmax",
+        "hertz": "/hertz",
+        "audison": "/audison",
+        "deaf bonce": "/deaf-bonce",
+        "standartplast": "/standartplast",
+        "teyes": "/teyes",
+        "dd audio": "/dd-audio",
+        "four connect": "/four-connect",
+        "esb audio": "/esb-audio"
+    };
 
+    if (pages[brand]) {
+        window.location.href = pages[brand];
+    } else {
+        select.value = brand;
+        renderProducts();
+    }
+};
   grid.appendChild(button);
 });
 }
