@@ -1180,13 +1180,15 @@ if (!token) {
 
 
 
-const items = cart.map(p=>{
-const product = products.find(x=>x.name===p.name);
-return {
-product_id:Number(product?.id),
-quantity:Number(p.quantity)
-};
+  const items = cart.map(p=>{
+  const product = products.find(x=>x.name===p.name);
+  return {
+    product_id:Number(product?.id),
+    quantity:Number(p.quantity),
+    expected_price:Number(product?.price)
+  };
 });
+
 
 if(!items.length || items.some(p=>
 !Number.isInteger(p.product_id) ||
