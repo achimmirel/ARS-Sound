@@ -95,6 +95,48 @@ button, input, select {
 <a href="#cos">COȘUL MEU</a>
 <a href="#contact">CONTACT</a>
 </nav>
+<div class="ars-top-search">
+  <input type="search"
+  placeholder="Caută produse, mărci, modele..."
+  aria-label="Caută produse"
+  oninput="document.getElementById('search').value=this.value;renderProducts();"
+  onkeydown="if(event.key==='Enter'){document.getElementById('produse').scrollIntoView();}">
+  <button type="button"
+  aria-label="Afișează rezultatele"
+  onclick="document.getElementById('produse').scrollIntoView();">
+    🔍
+  </button>
+</div>
+
+<style>
+.ars-top-search {
+  display:flex;
+  width:100%;
+  gap:8px;
+  margin-top:12px;
+}
+.ars-top-search input {
+  flex:1;
+  min-width:0;
+  background:#181818;
+  border:1px solid #444;
+  border-radius:8px;
+  padding:12px 16px;
+  color:white;
+  font-size:15px;
+}
+.ars-top-search button {
+  background:#e32636;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px 20px;
+  cursor:pointer;
+}
+header {
+  flex-wrap:wrap;
+}
+</style>
 </header>
 
 <div class="hero">
