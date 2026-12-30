@@ -467,12 +467,18 @@ grid.appendChild(card);
 });
 }
 function addToCart(name){
-const found=cart.find(p=>p.name===name);
-if(found)found.quantity++;
-else cart.push({name:name,quantity:1});
-renderCart();
-}
+  const product = products.find(p => p.name === name);
 
+  if (!product || String(product.stock || "").trim().toLowerCase() === "indisponibil") {
+    alert("Acest produs este indisponibil.");
+    return;
+  }
+
+  const found = cart.find(p => p.name === name);
+  if(found) found.quantity++;
+  else cart.push({name:name,quantity:1});
+  renderCart();
+}
 function removeFromCart(name){
 cart=cart.filter(p=>p.name!==name);
 renderCart();
