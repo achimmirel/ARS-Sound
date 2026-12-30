@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Produs | A.R.S SOUND</title>
+<meta name="description" content="Descoperă produsele car audio A.R.S SOUND România: difuzoare, subwoofere, amplificatoare și accesorii audio auto.">
 
 <style>
 *{box-sizing:border-box}
@@ -166,6 +167,8 @@ return "";
 
 function renderProduct(){
 document.title=product.name+" | A.R.S SOUND";
+document.querySelector('meta[name="description"]').content =
+product.name + " - Descoperă detalii, preț și disponibilitate la A.R.S SOUND România. Magazin specializat în car audio.";
 document.getElementById("productName").textContent=product.name;
 document.getElementById("category").textContent=product.category||"Car Audio";
 document.getElementById("productCode").textContent=product.code?"Cod produs: "+product.code:"";
