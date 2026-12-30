@@ -376,7 +376,18 @@ list.replaceChildren();
 select.replaceChildren();
 
 arsOption(select,"","Alege produs");
+const archiveBtn = document.createElement("button");
+archiveBtn.type = "button";
+archiveBtn.textContent = "Produse arhivate";
+archiveBtn.style.background = "#555555";
+archiveBtn.style.color = "#ffffff";
+archiveBtn.style.marginBottom = "15px";
 
+archiveBtn.onclick = () => arsRun(async () => {
+  await arsLoadArchivedProducts();
+});
+
+list.appendChild(archiveBtn);
 for(const p of products){
 
 arsOption(select,p.id,p.name);
@@ -401,12 +412,12 @@ editBtn.onclick = () => arsEditProduct(p);
 list.appendChild(editBtn);
 const deleteBtn = document.createElement("button");
 deleteBtn.type = "button";
-deleteBtn.textContent = "Sterge produsul";
+deleteBtn.textContent = "Arhiveaza produsul";
 deleteBtn.style.background = "#b00020";
 deleteBtn.style.marginTop = "5px";
 
 deleteBtn.onclick = () => {
-  if (!confirm("Stergi definitiv produsul: " + p.name + "?")) return;
+  if (!confirm("Arhiveazi produsul: " + p.name + "?")) return;
 
   arsRun(async () => {
     await arsRequest("/admin/delete-product", "POST", {
@@ -414,14 +425,66 @@ deleteBtn.onclick = () => {
     });
 
     await arsLoadProducts();
-    alert("Produs sters cu succes!");
+    alert("Produs arhivat cu succes !");
   });
 };
 
 list.appendChild(deleteBtn)
 }
 }
-function arsEditProduct(p){
+async function arsLoadArchivedProducts(){
+
+  const data = await arsRequest("/admin/archived-products");
+  const products = Array.isArray(data)
+    ? data : data.products || data.results || [];
+
+  const list = arsEl("arsProducts");
+  list.replaceChildren();
+
+  const backBtn = document.createElement("button");
+  backBtn.type = "button";
+  backBtn.textContent = "Inapoi la produse active";
+  backBtn.onclick = () => arsRun(async () => {
+    await arsLoadProducts();
+  });
+  list.appendChild(backBtn);
+
+  if (!products.length) {
+    arsCard(list, "Nu exista produse arhivate.");
+  }
+
+  for (const p of products) {
+
+    arsCard(list,
+      p.name +
+      "\nPret: " + p.price + " lei" +
+      "\nStatus: Arhivat"
+    );
+
+    const restoreBtn = document.createElement("button");
+    restoreBtn.type = "button";
+    restoreBtn.textContent = "Reactiveaza produsul";
+    restoreBtn.style.background = "#16803c";
+    restoreBtn.style.color = "#ffffff";
+    restoreBtn.style.marginTop = "5px";
+
+    restoreBtn.onclick = () => {
+      if (!confirm("Reactivezi produsul: " + p.name + "?")) return;
+
+      arsRun(async () => {
+        await arsRequest("/admin/restore-product", "POST", {
+          id: p.id
+        });
+
+        await arsLoadArchivedProducts();
+        alert("Produs reactivat cu succes!");
+      });
+    };
+
+    list.appendChild(restoreBtn);
+  }
+}
+    function arsEditProduct(p){
   arsRun(async()=>{
 
     const name = prompt("Denumire produs:", p.name);
