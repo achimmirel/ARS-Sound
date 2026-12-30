@@ -519,10 +519,17 @@ await arsLoadOrders();
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <script>
-document.getElementById("excelFile").addEventListener("change", async function () {
-  const result = document.getElementById("excelResult");
-  const file = this.files[0];
+let excelProducts = [];
 
+const excelFile = document.getElementById("excelFile");
+const excelBtn = document.getElementById("excelImportBtn");
+const excelResult = document.getElementById("excelResult");
+
+excelFile.addEventListener("change", async function () {
+  excelProducts = [];
+  excelBtn.disabled = true;
+
+  const file = this.files[0];
   if (!file) return;
 
   try {
@@ -531,25 +538,89 @@ document.getElementById("excelFile").addEventListener("change", async function (
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json(sheet);
 
-  const valid = rows.filter(row => {
-  const price = Number(
-    String(row.purchase_price ?? "").replace(",", ".")
-  );
+    excelProducts = rows.map(row => ({
+      url: String(row.url ?? "").trim(),
+      purchase_price: Number(
+        String(row.purchase_price ?? "").replace(",", ".")
+      ),
+      brand: String(row.brand ?? "").trim(),
+      category: String(row.category ?? "").trim()
+    })).filter(row =>
+      row.url.startsWith("https://") &&
+      Number.isFinite(row.purchase_price) &&
+      row.purchase_price > 0 &&
+      row.brand &&
+      row.category
+    );
 
-  return String(row.url ?? "").trim() !== "" &&
-    Number.isFinite(price) &&
-    price > 0 &&
-    String(row.brand ?? "").trim() !== "" &&
-    String(row.category ?? "").trim() !== "";
+    excelResult.textContent =
+      "Produse detectate: " + rows.length +
+      " | Valide: " + excelProducts.length +
+      " | Invalide: " + (rows.length - excelProducts.length);
+
+    excelBtn.disabled = excelProducts.length === 0;
+
+  } catch (error) {
+    excelResult.textContent = "Eroare la citirea fisierului Excel.";
+  }
 });
 
-result.textContent =
-  "Produse detectate: " + rows.length +
-  " | Valide: " + valid.length +
-  " | Invalide: " + (rows.length - valid.length);
-  } catch (error) {
-    result.textContent = "Eroare la citirea fisierului Excel.";
+excelBtn.addEventListener("click", async function () {
+  const key = document.getElementById("key").value.trim();
+
+  if (!key) {
+    alert("Introdu cheia de administrator.");
+    return;
   }
+
+  if (!confirm("Importi " + excelProducts.length + " produse?")) return;
+
+  excelBtn.disabled = true;
+  excelFile.disabled = true;
+
+  let success = 0;
+  let failed = 0;
+  const errors = [];
+
+  for (const product of excelProducts) {
+    try {
+      const response = await fetch(API + "/import", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + key
+        },
+        body: JSON.stringify(product)
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        success++;
+      } else {
+        failed++;
+        errors.push(product.url);
+      }
+
+    } catch (error) {
+      failed++;
+      errors.push(product.url);
+    }
+
+    excelResult.textContent =
+      "Importate: " + success +
+      " | Erori: " + failed +
+      " | Total: " + excelProducts.length;
+  }
+
+  excelResult.textContent =
+    "IMPORT FINALIZAT | Importate: " + success +
+    " | Erori: " + failed +
+    (errors.length ? " | Produse esuate: " + errors.join(", ") : "");
+
+  excelFile.disabled = false;
+  excelProducts = [];
+  excelFile.value = "";
 });
 </script>
 </body>
