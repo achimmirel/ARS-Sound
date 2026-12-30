@@ -1,32 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <url>
-    <loc>https://ars-sound.pages.dev/</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/</loc>
+</url>
 
-  <url>
-    <loc>https://ars-sound.pages.dev/contact.html</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/contact</loc>
+</url>
 
-  <url>
-    <loc>https://ars-sound.pages.dev/livrare.html</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/livrare</loc>
+</url>
 
-  <url>
-    <loc>https://ars-sound.pages.dev/retur.html</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/retur</loc>
+</url>
 
-  <url>
-    <loc>https://ars-sound.pages.dev/garantie.html</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/garantie</loc>
+</url>
 
-  <url>
-    <loc>https://ars-sound.pages.dev/termeni.html</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/termeni</loc>
+</url>
 
-  <url>
-    <loc>https://ars-sound.pages.dev/confidentialitate.html</loc>
-  </url>
+<url>
+<loc>https://ars-sound.pages.dev/confidentialitate</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/reiss-audio</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/soundmax</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/hertz</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/audison</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/deaf-bonce</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/standartplast</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/teyes</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/dd-audio</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/four-connect</loc>
+</url>
+
+<url>
+<loc>https://ars-sound.pages.dev/esb-audio</loc>
+</url>
 
 </urlset>
