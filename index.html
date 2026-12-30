@@ -87,7 +87,7 @@ nav{justify-content:center}
 <section id="marci">
 <h2 class="section-title">ALEGE MARCA PREFERATĂ</h2>
 
-<div id="brandGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;">
+<div id="brandGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:15px;">
 </div>
 
 </section>
@@ -195,10 +195,19 @@ function loadBrands() {
   const select = document.getElementById("brandFilter");
   const selected = select.value;
 
-  const brands = [...new Set(
-    products.map(p => String(p.brand || "").trim().toLowerCase())
-    .filter(Boolean)
-  )].sort();
+ const brands = [...new Set([
+"reiss audio",
+"soundmax",
+"hertz",
+"audison",
+"deaf bonce",
+"standartplast",
+"teyes",
+"dd audio",
+"four connect",
+"esb audio",
+...products.map(p => String(p.brand || "").trim().toLowerCase()).filter(Boolean)
+])].sort();
 
   select.replaceChildren(new Option("Toate marcile", ""));
 
