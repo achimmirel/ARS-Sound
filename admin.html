@@ -399,6 +399,26 @@ editBtn.textContent = "Editeaza produsul";
 editBtn.style.marginTop = "10px";
 editBtn.onclick = () => arsEditProduct(p);
 list.appendChild(editBtn);
+const deleteBtn = document.createElement("button");
+deleteBtn.type = "button";
+deleteBtn.textContent = "Sterge produsul";
+deleteBtn.style.background = "#b00020";
+deleteBtn.style.marginTop = "5px";
+
+deleteBtn.onclick = () => {
+  if (!confirm("Stergi definitiv produsul: " + p.name + "?")) return;
+
+  arsRun(async () => {
+    await arsRequest("/admin/delete-product", "POST", {
+      id: p.id
+    });
+
+    await arsLoadProducts();
+    alert("Produs sters cu succes!");
+  });
+};
+
+list.appendChild(deleteBtn)
 }
 }
 function arsEditProduct(p){
