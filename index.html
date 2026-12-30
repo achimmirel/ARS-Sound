@@ -732,11 +732,13 @@ if(i>=0)products.splice(i,1);
 renderProducts=function(){
 const search=document.getElementById("search").value.toLowerCase();
 const category=document.getElementById("categoryFilter").value;
+const brand=document.getElementById("brandFilter")?.value || "";
 
 const filtered=products.filter(p=>
-typeof p.name==="string"&&
-p.name.toLowerCase().includes(search)&&
-(!category||p.category===category)
+typeof p.name==="string" &&
+p.name.toLowerCase().includes(search) &&
+(!category || p.category===category) &&
+(!brand || String(p.brand || "").trim().toLowerCase()===brand.toLowerCase())
 );
 
 const grid=document.getElementById("productGrid");
