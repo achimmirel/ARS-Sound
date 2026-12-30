@@ -986,7 +986,14 @@ quantityBox.append(minus,number,plus);
 const add=document.createElement("button");
 add.className="btn";
 add.textContent="🛒 Adaugă";
-
+if (String(p.stock || "").trim().toLowerCase() === "indisponibil") {
+    add.textContent = "Indisponibil";
+    add.disabled = true;
+    add.style.background = "#666";
+    add.style.cursor = "not-allowed";
+    minus.disabled = true;
+    plus.disabled = true;
+}
 add.onclick=()=>{
 if (String(p.stock || "").trim().toLowerCase() === "indisponibil") {
     alert("Acest produs este indisponibil.");
