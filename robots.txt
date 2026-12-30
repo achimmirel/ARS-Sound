@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /comenzi
+
+Sitemap: https://ars-sound.pages.dev/sitemap.xm
