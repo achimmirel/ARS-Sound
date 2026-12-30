@@ -988,6 +988,10 @@ add.className="btn";
 add.textContent="🛒 Adaugă";
 
 add.onclick=()=>{
+if (String(p.stock || "").trim().toLowerCase() === "indisponibil") {
+    alert("Acest produs este indisponibil.");
+    return;
+}
 const found=cart.find(x=>x.name===p.name);
 
 if(found){
