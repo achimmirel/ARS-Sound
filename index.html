@@ -117,6 +117,9 @@ nav{justify-content:center}
 <option>Accesorii SPL</option>
 <option>Iluminat ambiental</option>
 </select>
+<select id="brandFilter" onchange="renderProducts()">
+  <option value="">Toate marcile</option>
+</select>
 </div>
 <div class="product-grid" id="productGrid"></div>
 <p style="color:#999;margin-top:18px;font-size:13px">
@@ -181,6 +184,23 @@ const products = [
 {name:"Accesorii SPL",category:"Accesorii SPL",price:0,emoji:"💥"},
 {name:"Iluminat ambiental auto",category:"Iluminat ambiental",price:0,emoji:"💡"}
 ];
+function loadBrands() {
+  const select = document.getElementById("brandFilter");
+  const selected = select.value;
+
+  const brands = [...new Set(
+    products.map(p => String(p.brand || "").trim().toLowerCase())
+    .filter(Boolean)
+  )].sort();
+
+  select.replaceChildren(new Option("Toate marcile", ""));
+
+  brands.forEach(brand => {
+    select.add(new Option(brand.toUpperCase(), brand));
+  });
+
+  select.value = brands.includes(selected) ? selected : "";
+}
 async function loadImportedProducts() {
   try {
     const response = await fetch(
@@ -193,6 +213,7 @@ async function loadImportedProducts() {
 
     if (Array.isArray(imported)) {
       products.push(...imported);
+      loadBrands();
       renderProducts();
     }
   } catch (error) {
@@ -210,12 +231,15 @@ renderProducts();
 }
 
 function renderProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const category=document.getElementById("categoryFilter").value;
-const filtered=products.filter(p=>
-p.name.toLowerCase().includes(search)&&
-(!category||p.category===category)
-);
+  const search=document.getElementById("search").value.toLowerCase();
+  const category=document.getElementById("categoryFilter").value;
+  const brand=document.getElementById("brandFilter")?.value || "";
+
+  const filtered=products.filter(p=>
+    p.name.toLowerCase().includes(search)&&
+    (!category||p.category===category)&&
+    (!brand||String(p.brand||"").trim().toLowerCase()===brand.toLowerCase())
+  );
 const grid=document.getElementById("productGrid");
 grid.innerHTML="";
 
