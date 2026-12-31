@@ -594,8 +594,6 @@ if(currentSession !== session) return;
 
 allOrders = arrayFrom(data);
 
-allOrders.sort((a,b)=>
-(Number(b.id)||0)-(Number(a.id)||0));
 
 updateStats();
 updateFilters();
